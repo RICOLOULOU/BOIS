@@ -88,14 +88,16 @@
   }
   .hero-bg {
     position: absolute; inset: 0;
-    background:
-      linear-gradient(160deg, rgba(27,31,36,0.9) 0%, rgba(27,31,36,0.5) 55%, rgba(61,52,44,0.7) 100%),
-      url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+    background: linear-gradient(135deg, #1b1f24 0%, #3d342c 50%, #20252c 100%);
   }
   .hero-grain {
     position: absolute; inset: 0; opacity: 0.03;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
     pointer-events: none;
+  }
+  .hero-vector-visual {
+    position: absolute; right: 5%; bottom: 10%; width: 45%; max-width: 500px;
+    opacity: 0.15; pointer-events: none; z-index: 1;
   }
   .hero-content {
     position: relative; z-index: 2;
@@ -182,16 +184,19 @@
     width: 60%; height: 60%; border: 1px solid var(--nomade-gold);
     pointer-events: none;
   }
-  .intro-img {
-    width: 100%; aspect-ratio: 4/3; object-fit: cover;
-    display: block;
+  .intro-vector-box {
+    width: 100%; aspect-ratio: 4/3;
+    background: linear-gradient(135deg, #1b1f24 0%, #3d342c 100%);
     box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
   }
   .intro-accent {
     position: absolute; bottom: -2rem; right: -2rem;
     background: var(--nomade-dark); padding: 1.5rem 2rem;
     border-left: 3px solid var(--nomade-gold);
     box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    z-index: 2;
   }
   .intro-accent strong {
     display: block; font-family: 'Cormorant Garamond', serif;
@@ -238,21 +243,25 @@
   .structure-img-wrap {
     width: 100%; height: 100%;
     overflow: hidden;
+    background: linear-gradient(135deg, #1b1f24 0%, #2a2d34 100%);
+    display: flex; align-items: center; justify-content: center;
   }
-  .structure-img {
-    width: 100%; height: 100%; object-fit: cover;
-    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  .structure-vector-visual {
+    width: 70%; height: auto;
+    opacity: 0.4;
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s;
   }
   .structure-overlay {
     position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(27,31,36,0.95) 0%, rgba(27,31,36,0.3) 50%, transparent 100%);
+    background: linear-gradient(to top, rgba(27,31,36,0.95) 0%, rgba(27,31,36,0.2) 60%, transparent 100%);
     transition: background 0.4s;
   }
-  .structure-card:hover .structure-img { transform: scale(1.06); }
+  .structure-card:hover .structure-vector-visual { transform: scale(1.08); opacity: 0.6; }
   .structure-info {
     position: absolute; bottom: 0; left: 0; right: 0;
     padding: 2.2rem 2rem;
     transition: transform 0.4s;
+    z-index: 2;
   }
   .structure-cat {
     font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase;
@@ -283,10 +292,7 @@
   /* ===== EXPERTISE PARALLAX ===== */
   #expertise-quote {
     position: relative; padding: 10rem 5vw;
-    background:
-      linear-gradient(rgba(27, 31, 36, 0.85), rgba(27, 31, 36, 0.85)),
-      url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
-    background-attachment: fixed;
+    background: linear-gradient(135deg, #1b1f24 0%, #3d342c 100%);
     text-align: center;
     color: var(--nomade-creme);
   }
@@ -364,8 +370,8 @@
     position: relative; overflow: hidden;
   }
   .cta-bg {
-    position: absolute; inset: 0; opacity: 0.15;
-    background: url('https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+    position: absolute; inset: 0; opacity: 0.1;
+    background: linear-gradient(135deg, #1b1f24 0%, #3d342c 100%);
     pointer-events: none;
   }
   .cta-content { position: relative; z-index: 2; max-width: 750px; margin: 0 auto; }
@@ -497,6 +503,16 @@
 <section id="hero">
   <div class="hero-bg"></div>
   <div class="hero-grain"></div>
+
+  <!-- Architectural line art overlay instead of photo -->
+  <svg class="hero-vector-visual" viewBox="0 0 100 100" fill="none" stroke="#c5a880" stroke-width="0.3" stroke-dasharray="1 1">
+    <path d="M10 80 Q30 40 50 30 T90 80"/>
+    <path d="M30 80 Q50 35 70 30 T90 80" stroke-width="0.2"/>
+    <line x1="50" y1="30" x2="50" y2="80"/>
+    <line x1="70" y1="30" x2="70" y2="80"/>
+    <line x1="10" y1="80" x2="90" y2="80"/>
+  </svg>
+
   <div class="hero-content">
     <p class="hero-eyebrow">Architectures éphémères de réception</p>
     <h1 class="hero-title">L'art d'habiter le paysage :<br><em>L'Élégance Nomade</em></h1>
@@ -532,7 +548,18 @@
 <!-- ===== INTRODUCTION CONCEPT ===== -->
 <section id="intro-concept">
   <div class="intro-img-wrap reveal">
-    <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=800&auto=format&fit=crop" class="intro-img" alt="Tente stretch La Toile Nomade dans un domaine">
+    <div class="intro-vector-box">
+      <svg viewBox="0 0 120 100" width="80%" height="80%" fill="none" stroke="#c5a880" stroke-width="0.8">
+        <path d="M10 80 Q35 40 60 30 T110 80" stroke-width="1.2"/>
+        <line x1="60" y1="30" x2="60" y2="80"/>
+        <line x1="35" y1="52" x2="35" y2="80"/>
+        <line x1="85" y1="52" x2="85" y2="80"/>
+        <path d="M10 80 L110 80" stroke-dasharray="2 2"/>
+        <!-- Ropes representation -->
+        <line x1="10" y1="80" x2="5" y2="85"/>
+        <line x1="110" y1="80" x2="115" y2="85"/>
+      </svg>
+    </div>
     <div class="intro-accent">
       <strong>Premium</strong>
       <span>L'Exigence Technique</span>
@@ -559,7 +586,13 @@
     <!-- Tente Stretch -->
     <div class="structure-card reveal">
       <div class="structure-img-wrap">
-        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=800&auto=format&fit=crop" class="structure-img" alt="Location Tente Stretch Nomade">
+        <svg class="structure-vector-visual" viewBox="0 0 100 100" fill="none" stroke="#c5a880" stroke-width="0.8">
+          <path d="M10 75 Q30 45 50 35 T90 75" stroke-width="1.2"/>
+          <line x1="50" y1="35" x2="50" y2="75"/>
+          <line x1="30" y1="55" x2="30" y2="75"/>
+          <line x1="70" y1="55" x2="70" y2="75"/>
+          <path d="M5 75 L95 75" stroke-dasharray="2 2"/>
+        </svg>
       </div>
       <div class="structure-overlay"></div>
       <div class="structure-info">
@@ -573,7 +606,12 @@
     <!-- Tente Silhouette -->
     <div class="structure-card reveal">
       <div class="structure-img-wrap">
-        <img src="https://images.unsplash.com/photo-1505232458627-539c9f281a19?q=80&w=800&auto=format&fit=crop" class="structure-img" alt="Location Tente Silhouette Sailcloth">
+        <svg class="structure-vector-visual" viewBox="0 0 100 100" fill="none" stroke="#c5a880" stroke-width="0.8">
+          <path d="M15 75 C 15 75, 30 25, 45 25 C 60 25, 70 35, 85 75 Z" stroke-width="1.2"/>
+          <path d="M45 25 L45 75"/>
+          <circle cx="45" cy="22" r="1.5" fill="#c5a880"/>
+          <line x1="10" y1="75" x2="90" y2="75"/>
+        </svg>
       </div>
       <div class="structure-overlay"></div>
       <div class="structure-info">
@@ -587,7 +625,15 @@
     <!-- Structure Bambou / Bois -->
     <div class="structure-card reveal">
       <div class="structure-img-wrap">
-        <img src="https://images.unsplash.com/photo-1541123437800-1bb1317badc2?q=80&w=800&auto=format&fit=crop" class="structure-img" alt="Structures Bambou d'exception">
+        <svg class="structure-vector-visual" viewBox="0 0 100 100" fill="none" stroke="#c5a880" stroke-width="0.8">
+          <path d="M10 75 L50 25 L90 75 Z" stroke-width="1.2"/>
+          <line x1="10" y1="75" x2="50" y2="25"/>
+          <line x1="90" y1="75" x2="50" y2="25"/>
+          <line x1="50" y1="25" x2="50" y2="75"/>
+          <line x1="30" y1="50" x2="70" y2="50"/>
+          <line x1="20" y1="62" x2="80" y2="62"/>
+          <line x1="10" y1="75" x2="90" y2="75"/>
+        </svg>
       </div>
       <div class="structure-overlay"></div>
       <div class="structure-info">
@@ -620,7 +666,7 @@
     <h2 class="section-title">Une logistique d'excellence, <em>partout en France</em></h2>
     <div class="divider"></div>
     <p class="section-body">Pour répondre aux exigences des plus beaux mariages, des réceptions d'entreprises de prestige et des lancements de marques haut de gamme, La Toile Nomade a structuré un véritable réseau national.</p>
-    <p class="section-body" style="margin-top:1rem">À travers nos 6 hubs logistiques d'implantation (Sud-Ouest, Provence, Occitanie, Côte d'Azur, Île-de-France, Rhône-Alpes), nous garantissent une réactivité sans faille, des coûts de transport maîtrisés et des équipes de monteurs certifiés CTS qui maîtrisent l'art de l'ancrage sur tous les sols.</p>
+    <p class="section-body" style="margin-top:1rem">À travers nos 6 hubs logistiques d'implantation (Sud-Ouest, Provence, Occitanie, Côte d'Azur, Île-de-France, Rhône-Alpes), nous garantissons une réactivité sans faille, des coûts de transport maîtrisés et des équipes de monteurs certifiés CTS qui maîtrisent l'art de l'ancrage sur tous les sols.</p>
     <a href="reseau.html" class="btn-primary" style="display:inline-block;margin-top:2.5rem">Notre réseau & conformité</a>
   </div>
   <div class="network-map-visual reveal">
