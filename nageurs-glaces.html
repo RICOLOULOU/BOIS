@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Givrés de la Piscine — Club de Glaci-Natation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Jost:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pool-blue: #2ec4b6;
+            --pool-deep: #011627;
+            --pool-light: #e6f9f8;
+            --ice-strawberry: #ff9f1c;
+            --ice-mint: #2ec4b6;
+            --ice-cream: #ffbf69;
+            --coral: #ff3366;
+            --waffle: #d4a373;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background: #f0fbfc;
+            color: var(--pool-deep);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+        }
+
+        /* ===== DECORATIVE WATER WAVE HEADER ===== */
+        header {
+            background: linear-gradient(135deg, #0f4c5c 0%, #0096c7 100%);
+            color: #fff;
+            padding: 6rem 2rem 10rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f0fbfc' fill-opacity='1' d='M0,224L48,208C96,192,192,160,288,144C384,128,480,128,576,149.3C672,171,768,213,864,224C960,235,1056,213,1152,186.7C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") repeat-x;
+            background-size: 1440px 100px;
+            animation: waveMotion 12s linear infinite;
+        }
+
+        .wave2 {
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 110px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%232ec4b6' fill-opacity='0.3' d='M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,218.7C672,203,768,149,864,144C960,139,1056,181,1152,192C1248,203,1344,181,1392,170.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") repeat-x;
+            background-size: 1440px 110px;
+            animation: waveMotionReverse 15s linear infinite;
+        }
+
+        @keyframes waveMotion {
+            0% { background-position-x: 0; }
+            100% { background-position-x: 1440px; }
+        }
+
+        @keyframes waveMotionReverse {
+            0% { background-position-x: 1440px; }
+            100% { background-position-x: 0; }
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-tag {
+            background: var(--ice-strawberry);
+            color: var(--pool-deep);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(255, 159, 28, 0.4);
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .header-title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .header-subtitle {
+            font-size: 1.2rem;
+            color: #e2f1f5;
+            max-width: 600px;
+            margin: 0 auto 2.5rem auto;
+            font-weight: 300;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ===== INTERACTIVE POOL SECTION ===== */
+        .pool-section {
+            margin-top: -6rem;
+            position: relative;
+            z-index: 20;
+            margin-bottom: 6rem;
+        }
+
+        .pool-card {
+            background: #fff;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(1, 22, 39, 0.1);
+            padding: 2.5rem;
+            overflow: hidden;
+        }
+
+        .pool-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px dashed #eef6f6;
+            padding-bottom: 1.5rem;
+        }
+
+        .pool-instructions h3 {
+            font-size: 1.6rem;
+            color: #0f4c5c;
+            margin-bottom: 0.5rem;
+        }
+
+        .pool-instructions p {
+            color: #66828a;
+            font-size: 0.95rem;
+        }
+
+        .pool-stats {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .stat-box {
+            background: var(--pool-light);
+            border: 2px solid var(--pool-blue);
+            padding: 0.6rem 1.2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f4c5c;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #557b85;
+        }
+
+        /* THE ACTUAL INTERACTIVE POOL AREA */
+        .pool-area {
+            height: 500px;
+            background: linear-gradient(180deg, #52b788 0%, #2ec4b6 100%);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: inset 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        /* Pool tile lanes */
+        .pool-area::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.08) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(255,255,255,0.08) 2px, transparent 2px);
+            background-size: 40px 40px;
+            opacity: 0.4;
+        }
+
+        /* Lanes lane-lines */
+        .pool-lane-line {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: repeating-linear-gradient(90deg, #ff3366, #ff3366 10px, #ffffff 10px, #ffffff 20px);
+            opacity: 0.4;
+        }
+
+        /* SWIMMERS */
+        .swimmer {
+            position: absolute;
+            width: 110px;
+            height: 60px;
+            transition: transform 0.1s linear, left 2s ease-out, top 2s ease-out;
+            transform-origin: center;
+            z-index: 10;
+        }
+
+        .swimmer-body {
+            position: absolute;
+            width: 70px;
+            height: 35px;
+            background: #ffb703;
+            border-radius: 30px 40px 40px 30px;
+            top: 12px;
+            left: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        /* Swimsuits */
+        .swimmer-suit {
+            position: absolute;
+            left: 15px;
+            top: 0;
+            width: 35px;
+            height: 100%;
+            background: repeating-linear-gradient(90deg, #e63946, #e63946 5px, #ffffff 5px, #ffffff 10px);
+            border-radius: 0;
+        }
+
+        .swimmer.swimmer-2 .swimmer-body { background: #ff85a1; }
+        .swimmer.swimmer-2 .swimmer-suit { background: repeating-linear-gradient(45deg, #023e8a, #023e8a 5px, #f72585 5px, #f72585 10px); }
+        .swimmer.swimmer-3 .swimmer-body { background: #f4a261; }
+        .swimmer.swimmer-3 .swimmer-suit { background: #2a9d8f; }
+
+        .swimmer-head {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: inherit;
+            border-radius: 50%;
+            right: -10px;
+            top: 5px;
+        }
+
+        /* Swimming cap */
+        .swimmer-cap {
+            position: absolute;
+            width: 22px;
+            height: 15px;
+            background: #e63946;
+            border-radius: 20px 20px 0 0;
+            top: -2px;
+            left: 1px;
+            transform: rotate(-10deg);
+        }
+
+        .swimmer.swimmer-2 .swimmer-cap { background: #ffe3e2; }
+        .swimmer.swimmer-3 .swimmer-cap { background: #e9c46a; }
+
+        /* Swimming goggles */
+        .swimmer-goggles {
+            position: absolute;
+            width: 14px;
+            height: 6px;
+            background: #222;
+            border-radius: 10px;
+            top: 8px;
+            right: 2px;
+            border: 1px solid white;
+        }
+
+        /* Arm holding ice cream */
+        .swimmer-arm {
+            position: absolute;
+            width: 30px;
+            height: 10px;
+            background: inherit;
+            border-radius: 10px;
+            top: -2px;
+            right: 20px;
+            transform: rotate(-35deg);
+            transform-origin: left center;
+            animation: swimStroke 1.5s infinite ease-in-out;
+        }
+
+        @keyframes swimStroke {
+            0%, 100% { transform: rotate(-35deg); }
+            50% { transform: rotate(15deg); }
+        }
+
+        /* The ice cream the swimmer holds */
+        .swimmer-held-ice {
+            position: absolute;
+            top: -15px;
+            right: -10px;
+            width: 15px;
+            height: 25px;
+            transform: rotate(35deg);
+        }
+
+        /* SVG Cone & scoop */
+        .cone-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Dialog bubble */
+        .bubble {
+            position: absolute;
+            background: white;
+            padding: 0.5rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--pool-deep);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            top: -45px;
+            left: 20px;
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.2s, transform 0.2s;
+            z-index: 100;
+        }
+
+        .bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 20px;
+            border-width: 8px 8px 0;
+            border-style: solid;
+            border-color: white transparent;
+            display: block;
+            width: 0;
+        }
+
+        .bubble.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ICE CREAM FOOD DROPPED IN THE POOL */
+        .dropped-ice {
+            position: absolute;
+            width: 40px;
+            height: 60px;
+            pointer-events: none;
+            z-index: 5;
+            animation: floatIce 2s infinite ease-in-out;
+        }
+
+        @keyframes floatIce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(5deg); }
+        }
+
+        /* Splash Effect */
+        .splash {
+            position: absolute;
+            border: 4px solid rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            animation: splashAnim 0.6s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes splashAnim {
+            0% { width: 0; height: 0; opacity: 1; transform: translate(-50%, -50%); }
+            100% { width: 80px; height: 80px; opacity: 0; transform: translate(-50%, -50%); }
+        }
+
+        /* ===== RULES / REGLEMENT FUN ===== */
+        .rules-section {
+            padding: 4rem 0;
+            background: #fff;
+            border-radius: 30px;
+            margin-bottom: 5rem;
+            box-shadow: 0 15px 40px rgba(1, 22, 39, 0.05);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #0f4c5c;
+            margin-bottom: 3rem;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--ice-strawberry);
+            position: absolute;
+            bottom: -10px;
+            border-radius: 10px;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .rule-card {
+            background: var(--pool-light);
+            padding: 2rem;
+            border-radius: 20px;
+            border-top: 5px solid var(--pool-blue);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .rule-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(1, 22, 39, 0.05);
+        }
+
+        .rule-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .rule-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: #0f4c5c;
+        }
+
+        .rule-card p {
+            font-size: 0.92rem;
+            color: #557b85;
+        }
+
+        /* ===== SWIMMERS GALLERY / HALL OF FAME ===== */
+        .gallery-section {
+            margin-bottom: 6rem;
+        }
+
+        .swimmers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 1rem;
+        }
+
+        .swimmer-card {
+            background: #fff;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(1, 22, 39, 0.05);
+            transition: transform 0.3s;
+            border: 1px solid #eef6f6;
+        }
+
+        .swimmer-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .swimmer-avatar {
+            height: 200px;
+            background: linear-gradient(135deg, var(--pool-light) 0%, #b3ebee 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Floating SVGs in avatar */
+        .avatar-svg {
+            width: 130px;
+            height: 130px;
+            animation: floatAvatar 4s infinite ease-in-out;
+        }
+
+        @keyframes floatAvatar {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+
+        .swimmer-info {
+            padding: 1.8rem;
+        }
+
+        .swimmer-badge {
+            background: var(--pool-light);
+            color: #0f4c5c;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+            border: 1px solid var(--pool-blue);
+        }
+
+        .swimmer-card h3 {
+            font-size: 1.4rem;
+            color: #0f4c5c;
+            margin-bottom: 0.5rem;
+        }
+
+        .swimmer-desc {
+            font-size: 0.9rem;
+            color: #557b85;
+            margin-bottom: 1.2rem;
+            min-height: 65px;
+        }
+
+        .swimmer-stats-list {
+            border-top: 1px dashed #eef6f6;
+            padding-top: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .swimmer-stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.4rem;
+        }
+
+        .swimmer-stat-label {
+            color: #90aab0;
+        }
+
+        .swimmer-stat-val {
+            font-weight: 700;
+            color: #0f4c5c;
+        }
+
+        /* ===== ICE CREAM GENERATOR / SELECTOR ===== */
+        .flavor-selector {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .flavor-btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            border: 2px solid #eef6f6;
+            background: white;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .flavor-btn:hover {
+            transform: scale(1.05);
+            border-color: var(--pool-blue);
+        }
+
+        .flavor-btn.active {
+            background: var(--pool-blue);
+            color: white;
+            border-color: var(--pool-blue);
+            box-shadow: 0 4px 12px rgba(46, 196, 182, 0.3);
+        }
+
+        /* Flavors specific colors */
+        .flavor-btn[data-flavor="strawberry"]::before { content: '🍓'; }
+        .flavor-btn[data-flavor="mint"]::before { content: '🌿'; }
+        .flavor-btn[data-flavor="chocolate"]::before { content: '🍫'; }
+        .flavor-btn[data-flavor="pistachio"]::before { content: '🥑'; }
+
+        /* ===== TESTIMONIALS / PAROLES DE GIVRÉS ===== */
+        .testimonials {
+            background: linear-gradient(135deg, #023e8a 0%, #0096c7 100%);
+            color: white;
+            padding: 5rem 0;
+            border-radius: 40px;
+            margin-bottom: 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials::before {
+            content: '🍦';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.05;
+            bottom: -50px;
+            right: -20px;
+            transform: rotate(25deg);
+        }
+
+        .testimonials::after {
+            content: '🏊';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.05;
+            top: -50px;
+            left: -20px;
+            transform: rotate(-15deg);
+        }
+
+        .testimonials .section-title {
+            color: white;
+        }
+
+        .testimonials .section-title::after {
+            background: #fff;
+        }
+
+        .testimonial-carousel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 1rem;
+        }
+
+        .testi-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .testi-quote {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .testi-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testi-user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .testi-user-info h5 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+        }
+
+        .testi-user-info span {
+            font-size: 0.78rem;
+            opacity: 0.8;
+        }
+
+        /* ===== CALL TO ACTION ===== */
+        .cta-section {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: var(--pool-light);
+            border-radius: 30px;
+            margin-bottom: 6rem;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            color: #0f4c5c;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-text {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2.5rem auto;
+            color: #557b85;
+        }
+
+        .cta-btn {
+            background: var(--coral);
+            color: white;
+            padding: 1.1rem 2.8rem;
+            border-radius: 50px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 8px 25px rgba(255, 51, 102, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(255, 51, 102, 0.5);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--pool-deep);
+            color: #fff;
+            padding: 4rem 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-logo {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            color: var(--pool-blue);
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span {
+            color: var(--ice-strawberry);
+        }
+
+        .footer-text {
+            color: #7b9ba6;
+            margin-bottom: 2rem;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--pool-blue);
+        }
+
+        .footer-copy {
+            color: #55717c;
+            border-top: 1px solid #1a364d;
+            padding-top: 2rem;
+            font-size: 0.8rem;
+        }
+
+        /* ===== MEDIA QUERIES ===== */
+        @media (max-width: 768px) {
+            header {
+                padding: 4rem 1.5rem 8rem 1.5rem;
+            }
+
+            .pool-card {
+                padding: 1.5rem;
+            }
+
+            .pool-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .pool-stats {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .pool-area {
+                height: 400px;
+            }
+
+            .swimmer {
+                width: 90px;
+                height: 50px;
+            }
+
+            .swimmer-body {
+                width: 55px;
+                height: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="wave"></div>
+        <div class="wave2"></div>
+        <div class="header-content">
+            <span class="header-tag">Fédération Aquatique de l'Humour</span>
+            <h1 class="header-title">Les Givrés de la Piscine</h1>
+            <p class="header-subtitle">Le premier club de Glaci-Natation au monde où les bonnets de bain protègent surtout du "brain freeze" et où la brasse se fait à une main.</p>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- ===== INTERACTIVE POOL SECTION ===== -->
+        <section class="pool-section" id="piscine">
+            <div class="pool-card">
+                <div class="pool-header">
+                    <div class="pool-instructions">
+                        <h3>Le Bassin d'Entraînement Interactive</h3>
+                        <p>Sélectionnez un parfum puis <strong>cliquez dans la piscine</strong> pour lancer une boule de glace ! Regardez les nageurs foncer dessus.</p>
+                    </div>
+                    <div class="pool-stats">
+                        <div class="stat-box">
+                            <div class="stat-num" id="stat-eaten">0</div>
+                            <div class="stat-label">Glaces Englouties</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-num" id="stat-freezes">0</div>
+                            <div class="stat-label">Cerveaux Gelés</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flavor selection -->
+                <div class="flavor-selector">
+                    <button class="flavor-btn active" data-flavor="strawberry" style="color: #ff3366; border-color: rgba(255, 51, 102, 0.3)">Fraise d'Eau</button>
+                    <button class="flavor-btn" data-flavor="mint" style="color: #2b9d8f; border-color: rgba(42, 157, 143, 0.3)">Menthe Hydro-glissante</button>
+                    <button class="flavor-btn" data-flavor="chocolate" style="color: #7a4e2d; border-color: rgba(122, 78, 45, 0.3)">Chocolat subaquatique</button>
+                    <button class="flavor-btn" data-flavor="pistachio" style="color: #52b788; border-color: rgba(82, 183, 136, 0.3)">Pistache Chlorophylle</button>
+                </div>
+
+                <!-- Swimming Pool Area -->
+                <div class="pool-area" id="pool">
+                    <div class="pool-lane-line" style="top: 100px;"></div>
+                    <div class="pool-lane-line" style="top: 200px;"></div>
+                    <div class="pool-lane-line" style="top: 300px;"></div>
+                    <div class="pool-lane-line" style="top: 400px;"></div>
+
+                    <!-- Swimmer 1 (Gaston) -->
+                    <div class="swimmer swimmer-1" id="swimmer-1" style="left: 50px; top: 120px;">
+                        <div class="bubble" id="bubble-1">C'est l'heure du dessert ?</div>
+                        <div class="swimmer-body">
+                            <div class="swimmer-suit"></div>
+                            <div class="swimmer-head">
+                                <div class="swimmer-cap"></div>
+                                <div class="swimmer-goggles"></div>
+                            </div>
+                            <div class="swimmer-arm">
+                                <div class="swimmer-held-ice">
+                                    <svg class="cone-svg" viewBox="0 0 40 60">
+                                        <polygon points="10,35 30,35 20,58" fill="#d4a373" stroke="#b07d4c" stroke-width="1"/>
+                                        <circle cx="20" cy="28" r="10" fill="#ff9f1c"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Swimmer 2 (Brigitte) -->
+                    <div class="swimmer swimmer-2" id="swimmer-2" style="left: 400px; top: 220px;">
+                        <div class="bubble" id="bubble-2">Ouh, l'eau est bonne !</div>
+                        <div class="swimmer-body">
+                            <div class="swimmer-suit"></div>
+                            <div class="swimmer-head">
+                                <div class="swimmer-cap"></div>
+                                <div class="swimmer-goggles"></div>
+                            </div>
+                            <div class="swimmer-arm">
+                                <div class="swimmer-held-ice">
+                                    <svg class="cone-svg" viewBox="0 0 40 60">
+                                        <polygon points="10,35 30,35 20,58" fill="#d4a373" stroke="#b07d4c" stroke-width="1"/>
+                                        <circle cx="20" cy="28" r="10" fill="#ff3366"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Swimmer 3 (Yvonnick) -->
+                    <div class="swimmer swimmer-3" id="swimmer-3" style="left: 200px; top: 320px;">
+                        <div class="bubble" id="bubble-3">Où est la pistache ?</div>
+                        <div class="swimmer-body">
+                            <div class="swimmer-suit"></div>
+                            <div class="swimmer-head">
+                                <div class="swimmer-cap"></div>
+                                <div class="swimmer-goggles"></div>
+                            </div>
+                            <div class="swimmer-arm">
+                                <div class="swimmer-held-ice">
+                                    <svg class="cone-svg" viewBox="0 0 40 60">
+                                        <polygon points="10,35 30,35 20,58" fill="#d4a373" stroke="#b07d4c" stroke-width="1"/>
+                                        <circle cx="20" cy="28" r="10" fill="#2ec4b6"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== OFFICIAL RULES / REGLEMENT FUN ===== -->
+        <section class="rules-section" id="reglement">
+            <h2 class="section-title">📜 Règlement de la Glaci-Natation</h2>
+            <div class="container">
+                <div class="rules-grid">
+                    <div class="rule-card">
+                        <div class="rule-icon">🍦</div>
+                        <h4>Style libre, mais gourmand</h4>
+                        <p>Toutes les nages sont autorisées à condition de garder l'autre main hors de l'eau pour maintenir le cornet au sec.</p>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon">🥶</div>
+                        <h4>Alerte Cerveau Gelé</h4>
+                        <p>En cas de "brain freeze" foudroyant, le nageur doit effectuer trois surplaces en hurlant son parfum préféré pour réchauffer ses neurones.</p>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon">🏊</div>
+                        <h4>Pas de plongeon sauvage</h4>
+                        <p>Il est interdit de plonger la tête la première dans un sundae géant sans l'autorisation expresse du maître-nageur-glacier.</p>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon">🍫</div>
+                        <h4>Le crawl au chocolat</h4>
+                        <p>Le crawl au chocolat noir est strictement réservé aux athlètes de haut niveau. Les débutants sont priés de s'entraîner à la brasse-citron.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SWIMMERS GALLERY / HALL OF FAME ===== -->
+        <section class="gallery-section" id="athletes">
+            <h2 class="section-title">🏆 Les Champions Givrés</h2>
+            <div class="swimmers-grid">
+
+                <!-- Gaston -->
+                <div class="swimmer-card">
+                    <div class="swimmer-avatar">
+                        <svg class="avatar-svg" viewBox="0 0 160 160">
+                            <!-- Background pool ripple -->
+                            <circle cx="80" cy="80" r="60" fill="none" stroke="#2ec4b6" stroke-width="2" stroke-dasharray="8 4"/>
+                            <!-- Swimmer Gaston drawing in SVG -->
+                            <circle cx="80" cy="65" r="25" fill="#ffb703"/>
+                            <rect x="55" y="80" width="50" height="40" rx="10" fill="#ffb703"/>
+                            <!-- Swimming cap -->
+                            <path d="M55 65 C 55 40, 105 40, 105 65 Z" fill="#e63946"/>
+                            <!-- Swimming goggles -->
+                            <rect x="65" y="58" width="12" height="8" rx="3" fill="#222" stroke="white" stroke-width="1.5"/>
+                            <rect x="83" y="58" width="12" height="8" rx="3" fill="#222" stroke="white" stroke-width="1.5"/>
+                            <line x1="77" y1="62" x2="83" y2="62" stroke="white" stroke-width="1.5"/>
+                            <!-- Ice cream in mouth -->
+                            <polygon points="75,85 85,85 80,105" fill="#d4a373"/>
+                            <circle cx="80" cy="80" r="8" fill="#ff9f1c"/>
+                        </svg>
+                    </div>
+                    <div class="swimmer-info">
+                        <span class="swimmer-badge">Spécialiste Dos Crawlé</span>
+                        <h3>Gaston "Choco-Cachalot"</h3>
+                        <p class="swimmer-desc">Nage exclusivement sur le dos afin de maintenir deux cornets de glace hors de l'eau en permanence. Véritable prouesse d'équilibre.</p>
+                        <div class="swimmer-stats-list">
+                            <div class="swimmer-stat-row">
+                                <span class="swimmer-stat-label">Parfum de prédilection</span>
+                                <span class="swimmer-stat-val">Triple Chocolat</span>
+                            </div>
+                            <div class="swimmer-stat-row">
+                                <span class="swimmer-stat-label">Temps sur 100m cornet</span>
+                                <span class="swimmer-stat-val">1 min 42s (sans couler)</span>
+                            </div>
+                            <div class="swimmer-stat-row">
+                                <span class="swimmer-stat-label">Capacité stomacale</span>
+                                <span class="swimmer-stat-val">2.5 Litres</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Brigitte -->
+                <div class="swimmer-card">
+                    <div class="swimmer-avatar">
+                        <svg class="avatar-svg" viewBox="0 0 160 160">
+                            <circle cx="80" cy="80" r="60" fill="none" stroke="#2ec4b6" stroke-width="2" stroke-dasharray="8 4"/>
+                            <!-- Swimmer Brigitte drawing in SVG -->
+                            <circle cx="80" cy="65" r="25" fill="#ff85a1"/>
+                            <rect x="55" y="80" width="50" height="40" rx="10" fill="#ff85a1"/>
+                            <!-- Swimming cap -->
+                            <path d="M55 65 C 55 40, 105 40, 105 65 Z" fill="#ffe3e2"/>
+                            <!-- Swimming goggles -->
+                            <rect x="65" y="58" width="12" height="8" rx="3" fill="#023e8a" stroke="white" stroke-width="1.5"/>
+                            <rect x="83" y="58" width="12" height="8" rx="3" fill="#023e8a" stroke="white" stroke-width="1.5"/>
+                            <line x1="77" y1="62" x2="83" y2="62" stroke="white" stroke-width="1.5"/>
+                            <!-- Ice cream in mouth -->
+                            <polygon points="75,85 85,85 80,105" fill="#d4a373"/>
+                            <circle cx="80" cy="80" r="8" fill="#ff3366"/>
+                        </svg>
+                    </div>
+                    <div class="swimmer-info">
+                        <span class="swimmer-badge">Synchro-Gourmande</span>
+                        <h3>Brigitte "La Brasse-Fraise"</h3>
+                        <p class="swimmer-desc">Médaillée d'or de natation synchronisée avec coupe glacée sur la tête. Ses battements de jambes servent d'émulsionneur de chantilly.</p>
+                        <div class="swimmer-stats-list">
+                            <div class="swimmer-stat-row">
+                                <span class="swimmer-stat-label">Parfum de prédilection</span>
+                                <span class="swimmer-stat-val">Fraise Melba</span>
+                            </div>
+                            <div class="swimmer-stat-row">
+                                <span class="swimmer-stat-label">Figures exécutées</span>
+                                <span class="swimmer-stat-val">Le Grand Écart Pistache</span>
+                            </div>
+                            <div class="swimmer-stat-row">
+                                <span class="swimmer-stat-label">Résistance au froid</span>
+                                <span class="swimmer-stat-val">Extrême (9/10)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Yvonnick -->
+                <div class="swimmer-card">
+                    <div class="swimmer-avatar">
+                        <svg class="avatar-svg" viewBox="0 0 160 160">
+                            <circle cx="80" cy="80" r="60" fill="none" stroke="#2ec4b6" stroke-width="2" stroke-dasharray="8 4"/>
+                            <!-- Swimmer Yvonnick drawing in SVG -->
+                            <circle cx="80" cy="65" r="25" fill="#f4a261"/>
+                            <rect x="55" y="80" width="50" height="40" rx="10" fill="#f4a261"/>
+                            <!-- Swimming cap -->
+                            <path d="M55 65 C 55 40, 105 40, 105 65 Z" fill="#e9c46a"/>
+                            <!-- Swimming goggles -->
+                            <rect x="65" y="58" width="12" height="8" rx="3" fill="#222" stroke="white" stroke-width="1.5"/>
+                            <rect x="83" y="58" width="12" height="8" rx="3" fill="#222" stroke="white" stroke-width="1.5"/>
+                            <line x1="77" y1="62" x2="83" y2="62" stroke="white" stroke-width="1.5"/>
+                            <!-- Ice cream in mouth -->
+                            <polygon points="75,85 85,85 80,105" fill="#d4a373"/>
+                            <circle cx="80" cy="80" r="8" fill="#2ec4b6"/>
+                        </svg>
+                    </div>
+                    <div class="swimmer-info">
+                        <span class="swimmer-badge">Doyen du Club</span>
+                        <h3>Yvonnick "L'Antarctique"</h3>
+                        <p class="swimmer-desc">Nage dans des couloirs d'eau à 2°C entouré de sorbet citron. Il affirme que cela conserve sa jeunesse et la fermeté de sa peau.</p>
+                        <div class="swimmer-stats-list">
+                            <div class="swimmer-stat-row">
+                                <span class="swimmer-stat-label">Parfum de prédilection</span>
+                                <span class="swimmer-stat-val">Menthe Glaciale</span>
+                            </div>
+                            <div class="swimmer-stat-row">
+                                <span class="swimmer-stat-label">Années d'adhésion</span>
+                                <span class="swimmer-stat-val">42 ans de loyauté</span>
+                            </div>
+                            <div class="swimmer-stat-row">
+                                <span class="swimmer-stat-label">Brain freezes cumulés</span>
+                                <span class="swimmer-stat-val">Plus de 14 000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== TESTIMONIALS / PAROLES DE GIVRÉS ===== -->
+        <section class="testimonials" id="temoignages">
+            <h2 class="section-title">💬 Paroles de Nageurs Givrés</h2>
+            <div class="container">
+                <div class="testimonial-carousel">
+                    <div class="testi-item">
+                        <p class="testi-quote">"Depuis que j'ai découvert la Glaci-Natation, mes performances en papillon se sont envolées ! Surtout parce que je fuis les morsures de froid quand ma glace tombe."</p>
+                        <div class="testi-user">
+                            <div class="testi-user-avatar">🏊‍♀️</div>
+                            <div class="testi-user-info">
+                                <h5>Chantal Double-Pistache</h5>
+                                <span>Membre depuis 2021</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testi-item">
+                        <p class="testi-quote">"Le plus grand défi n'est pas la température de l'eau, mais d'éviter que le chlore ne donne un léger goût de piscine à ma crème brûlée glacée. Heureusement, le bonnet étanche pour cornet a été inventé."</p>
+                        <div class="testi-user">
+                            <div class="testi-user-avatar">👨‍🍳</div>
+                            <div class="testi-user-info">
+                                <h5>Jean-Pierre Sorbetier</h5>
+                                <span>Nageur et Chef Glacier</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CALL TO ACTION ===== -->
+        <section class="cta-section" id="rejoindre">
+            <h2 class="cta-title">Envie de plonger dans le cornet ?</h2>
+            <p class="cta-text">Rejoignez la fédération des Givrés de la Piscine. Licence incluant un pince-nez thermique et un abonnement illimité chez le glacier municipal.</p>
+            <a href="#piscine" class="cta-btn" onclick="alert('Rendez-vous au bord du bassin ! Lancez d\'abord quelques glaces aux nageurs pour tester vos compétences de lancer !')">Demander mon inscription libre</a>
+        </section>
+
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-logo">Les Givrés <span>de la Piscine</span></div>
+        <p class="footer-text">Le club officiel de glaci-natation sans calorie (ou presque) et 100% rafraîchissant.</p>
+        <div class="footer-links">
+            <a href="#piscine">La Piscine</a>
+            <a href="#reglement">Règlement</a>
+            <a href="#athletes">Champions</a>
+            <a href="#temoignages">Témoignages</a>
+        </div>
+        <div class="footer-copy">
+            &copy; 2025 Les Givrés de la Piscine. Humour, Maillots de bain et Glaçons. Tous droits réservés.
+        </div>
+    </footer>
+
+    <!-- ===== INTERACTIVE JAVASCRIPT ===== -->
+    <script>
+        const pool = document.getElementById('pool');
+        const countEatenEl = document.getElementById('stat-eaten');
+        const countFreezesEl = document.getElementById('stat-freezes');
+        const flavorBtns = document.querySelectorAll('.flavor-btn');
+
+        let iceCreamEaten = 0;
+        let brainFreezes = 0;
+        let selectedFlavor = 'strawberry';
+
+        const flavorColors = {
+            strawberry: '#ff3366',
+            mint: '#2ec4b6',
+            chocolate: '#7a4e2d',
+            pistachio: '#52b788'
+        };
+
+        const swimmerMessages = {
+            eat: [
+                "Miam ! Délicieux !",
+                "Incroyable cette saveur !",
+                "La brasse-glace vaincra !",
+                "Hop ! Dans le gosier !",
+                "Direct dans l'estomac !",
+                "Mon parfum préféré !"
+            ],
+            freeze: [
+                "🥶 CERVEAU GELÉ !!!",
+                "🥶 AAAAH ! Glacé !",
+                "🥶 Court-circuit cérébral !",
+                "🥶 Trop froid d'un coup !",
+                "🥶 Secours, mes neurones !"
+            ]
+        };
+
+        // Flavor Selector
+        flavorBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                flavorBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedFlavor = btn.getAttribute('data-flavor');
+                e.stopPropagation(); // Avoid triggering pool click
+            });
+        });
+
+        // Click in pool spawns ice cream
+        pool.addEventListener('click', (e) => {
+            const rect = pool.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            // Don't spawn if clicked on swimmer directly
+            if (e.target.closest('.swimmer')) {
+                return;
+            }
+
+            spawnIceCream(x, y);
+        });
+
+        function spawnIceCream(x, y) {
+            // Create splash
+            const splash = document.createElement('div');
+            splash.className = 'splash';
+            splash.style.left = `${x}px`;
+            splash.style.top = `${y}px`;
+            pool.appendChild(splash);
+            setTimeout(() => splash.remove(), 600);
+
+            // Create Ice cream element
+            const ice = document.createElement('div');
+            ice.className = 'dropped-ice';
+            ice.style.left = `${x - 20}px`;
+            ice.style.top = `${y - 30}px`;
+
+            const color = flavorColors[selectedFlavor];
+            ice.innerHTML = `
+                <svg viewBox="0 0 40 60" style="width: 100%; height: 100%;">
+                    <polygon points="10,35 30,35 20,58" fill="#d4a373" stroke="#b07d4c" stroke-width="1.5"/>
+                    <circle cx="20" cy="28" r="11" fill="${color}"/>
+                    <!-- cherry/sauce decoration -->
+                    <circle cx="20" cy="18" r="4" fill="#ff3366"/>
+                </svg>
+            `;
+
+            pool.appendChild(ice);
+
+            // Attract swimmers
+            attractSwimmersTo(x, y, ice);
+        }
+
+        function attractSwimmersTo(targetX, targetY, iceElement) {
+            const swimmers = document.querySelectorAll('.swimmer');
+            let swimmerTargets = Array.from(swimmers).map(swimmer => {
+                const rect = swimmer.getBoundingClientRect();
+                const poolRect = pool.getBoundingClientRect();
+                const currentX = rect.left - poolRect.left + rect.width / 2;
+                const currentY = rect.top - poolRect.top + rect.height / 2;
+                const dist = Math.hypot(targetX - currentX, targetY - currentY);
+                return { swimmer, dist, currentX, currentY };
+            });
+
+            // Find closest swimmer
+            swimmerTargets.sort((a, b) => a.dist - b.dist);
+            const nearest = swimmerTargets[0];
+
+            if (nearest) {
+                const swimmerEl = nearest.swimmer;
+                const swimmerId = swimmerEl.id.split('-')[1];
+
+                // Face the target (calculate angle)
+                const angle = Math.atan2(targetY - nearest.currentY, targetX - nearest.currentX) * 180 / Math.PI;
+                // Since swimmer head is on the right, base direction is right (0 degrees)
+                swimmerEl.style.transform = `rotate(${angle}deg)`;
+
+                // Move swimmer towards ice cream
+                // Keep the head height constraints
+                const destX = targetX - 55; // offset center of swimmer body
+                const destY = targetY - 30;
+
+                // Restrict destY to be within pool lane boundaries so they don't swim outside the pool
+                const clampedY = Math.max(10, Math.min(430, destY));
+                const clampedX = Math.max(10, Math.min(pool.clientWidth - 110, destX));
+
+                // Perform animation transitions
+                swimmerEl.style.transition = 'left 1.2s cubic-bezier(0.25, 1, 0.5, 1), top 1.2s cubic-bezier(0.25, 1, 0.5, 1)';
+                swimmerEl.style.left = `${clampedX}px`;
+                swimmerEl.style.top = `${clampedY}px`;
+
+                // Eat the ice cream once swimmer reaches close to it
+                setTimeout(() => {
+                    if (iceElement && iceElement.parentNode) {
+                        iceElement.remove();
+
+                        // Increment score
+                        iceCreamEaten++;
+                        countEatenEl.textContent = iceCreamEaten;
+
+                        // Check for Brain Freeze (25% chance)
+                        const isBrainFreeze = Math.random() < 0.25;
+                        const bubble = document.getElementById(`bubble-${swimmerId}`);
+
+                        if (isBrainFreeze) {
+                            brainFreezes++;
+                            countFreezesEl.textContent = brainFreezes;
+
+                            const randomMsg = swimmerMessages.freeze[Math.floor(Math.random() * swimmerMessages.freeze.length)];
+                            bubble.textContent = randomMsg;
+                            bubble.style.color = '#00b4d8';
+                            bubble.style.border = '2px solid #00b4d8';
+                            bubble.classList.add('visible');
+
+                            // Shivering animation
+                            swimmerEl.style.animation = 'shiver 0.1s infinite';
+                            setTimeout(() => {
+                                swimmerEl.style.animation = '';
+                                bubble.classList.remove('visible');
+                                bubble.style.color = '';
+                                bubble.style.border = '';
+                            }, 2500);
+                        } else {
+                            const randomMsg = swimmerMessages.eat[Math.floor(Math.random() * swimmerMessages.eat.length)];
+                            bubble.textContent = randomMsg;
+                            bubble.classList.add('visible');
+                            setTimeout(() => {
+                                bubble.classList.remove('visible');
+                            }, 2000);
+                        }
+
+                        // Swimmer resets rotation after eating
+                        setTimeout(() => {
+                            swimmerEl.style.transform = 'rotate(0deg)';
+                        }, 1200);
+                    }
+                }, 1000);
+            }
+        }
+
+        // Add shivering CSS dynamically
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes shiver {
+                0%, 100% { transform: translate(1px, 1px) rotate(0deg); }
+                10% { transform: translate(-1px, -2px) rotate(-1deg); }
+                20% { transform: translate(-3px, 0px) rotate(1deg); }
+                30% { transform: translate(0px, 2px) rotate(0deg); }
+                40% { transform: translate(1px, -1px) rotate(1deg); }
+                50% { transform: translate(-1px, 2px) rotate(-1deg); }
+                60% { transform: translate(-3px, 1px) rotate(0deg); }
+                70% { transform: translate(2px, 1px) rotate(-1deg); }
+                80% { transform: translate(-1px, -1px) rotate(1deg); }
+                90% { transform: translate(2px, 2px) rotate(0deg); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Slow automatic idle swimming
+        setInterval(() => {
+            const swimmers = document.querySelectorAll('.swimmer');
+            swimmers.forEach(swimmer => {
+                // Only swim if not actively chasing ice cream (no dropped ice cream in pool)
+                const droppedIces = pool.querySelectorAll('.dropped-ice');
+                if (droppedIces.length === 0) {
+                    const currentLeft = parseFloat(swimmer.style.left);
+                    const currentTop = parseFloat(swimmer.style.top);
+
+                    // Slightly swim around randomly
+                    const moveX = (Math.random() - 0.5) * 80;
+                    const moveY = (Math.random() - 0.5) * 50;
+
+                    let newLeft = currentLeft + moveX;
+                    let newTop = currentTop + moveY;
+
+                    // Clamping within lanes
+                    newLeft = Math.max(30, Math.min(pool.clientWidth - 130, newLeft));
+                    newTop = Math.max(30, Math.min(pool.clientHeight - 80, newTop));
+
+                    // Face direction of idle movement
+                    const angle = Math.atan2(newTop - currentTop, newLeft - currentLeft) * 180 / Math.PI;
+                    swimmer.style.transform = `rotate(${angle}deg)`;
+
+                    swimmer.style.transition = 'left 3s ease-in-out, top 3s ease-in-out';
+                    swimmer.style.left = `${newLeft}px`;
+                    swimmer.style.top = `${newTop}px`;
+
+                    setTimeout(() => {
+                        swimmer.style.transform = 'rotate(0deg)';
+                    }, 3000);
+                }
+            });
+        }, 5000);
+    </script>
+</body>
+</html>
