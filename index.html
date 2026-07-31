@@ -3,212 +3,1328 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>La Toile Nomade - Structures de réception architecturales</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Story — Sommes-nous trop nombreux sur Terre ?</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Premium CSS -->
+    <style>
+        :root {
+            /* Luxury Palette */
+            --terracotta: #c96f53;
+            --terracotta-dark: #b2583d;
+            --deep-slate: #1f2a38;
+            --sand-gold: #cfa87b;
+            --warm-linen: #fcf9f5;
+            --warm-sand: #f5eedf;
+            --text-dark: #1f2a38;
+            --text-muted: #5c6875;
+            --border-color: rgba(31, 42, 56, 0.08);
+            --shadow-soft: 0 8px 30px rgba(31, 42, 56, 0.06);
+            --transition-speed: 0.5s;
+        }
+
+        /* Global Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background-color: #11151c; /* Dark backdrop for desktop */
+            color: var(--text-dark);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Main Container - Desktop centered mobile layout */
+        #story-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            max-width: 480px; /* Mobile width container */
+            max-height: 850px;
+            background-color: var(--warm-linen);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (max-width: 480px) {
+            #story-container {
+                max-width: 100%;
+                max-height: 100%;
+                border-radius: 0;
+            }
+        }
+
+        /* Tap Zones for Navigation */
+        .tap-zone {
+            position: absolute;
+            top: 60px; /* Keep top bar clear */
+            bottom: 60px; /* Keep bottom bar clear */
+            width: 25%;
+            z-index: 10;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .tap-zone.left {
+            left: 0;
+        }
+        .tap-zone.right {
+            right: 0;
+            width: 75%; /* Prioritize right tap zone for forwards */
+        }
+
+        /* Progress Indicators Bar */
+        .progress-container {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            display: flex;
+            gap: 5px;
+            z-index: 20;
+        }
+
+        .progress-bar-segment {
+            flex: 1;
+            height: 4px;
+            background-color: rgba(31, 42, 56, 0.15);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background-color: var(--terracotta);
+            transition: width 0.1s linear;
+        }
+
+        /* Slides Wrapper */
+        #slides-wrapper {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Individual Slide */
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity var(--transition-speed) ease, visibility var(--transition-speed) ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px 25px 30px;
+            box-sizing: border-box;
+            background-color: var(--warm-linen);
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 5;
+        }
+
+        /* Slide Content structure */
+        .slide-content {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            justify-content: center;
+        }
+
+        /* Premium Typography styling */
+        .slide-eyebrow {
+            font-size: 0.75rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .slide-eyebrow::before {
+            content: '';
+            display: block;
+            width: 15px;
+            height: 1px;
+            background-color: var(--text-muted);
+        }
+
+        .slide-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 300;
+            line-height: 1.1;
+            color: var(--deep-slate);
+            margin-bottom: 20px;
+        }
+
+        .slide-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.1rem;
+            font-weight: 400;
+            line-height: 1.2;
+            color: var(--deep-slate);
+            margin-bottom: 18px;
+        }
+
+        .slide-description {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            font-weight: 300;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .slide-text {
+            font-size: 0.92rem;
+            line-height: 1.65;
+            font-weight: 300;
+            color: var(--text-dark);
+            margin-bottom: 14px;
+        }
+
+        .text-highlight {
+            font-size: 1.05rem;
+            font-style: italic;
+            color: var(--terracotta);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            line-height: 1.5;
+            border-left: 2px solid var(--terracotta);
+            padding-left: 12px;
+            margin: 16px 0;
+        }
+
+        .text-muted {
+            color: var(--text-muted);
+        }
+
+        .divider {
+            width: 40px;
+            height: 1px;
+            background-color: var(--sand-gold);
+            margin-bottom: 20px;
+        }
+
+        /* Color branding codes */
+        .color-camp1 {
+            color: var(--terracotta) !important;
+        }
+        .color-camp1::before {
+            background-color: var(--terracotta) !important;
+        }
+        .color-camp2 {
+            color: #2b5c8f !important;
+        }
+        .color-camp2::before {
+            background-color: #2b5c8f !important;
+        }
+        .color-agreement {
+            color: #4a755d !important;
+        }
+        .color-agreement::before {
+            background-color: #4a755d !important;
+        }
+
+        /* Card Elements */
+        .argument-card {
+            background-color: var(--warm-sand);
+            border-left: 3px solid var(--terracotta);
+            padding: 14px 18px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+            box-shadow: var(--shadow-soft);
+        }
+        .argument-card.alt {
+            border-left-color: #2b5c8f;
+        }
+
+        .arg-header {
+            font-weight: 500;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .arg-body {
+            font-size: 0.82rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .info-badge {
+            font-size: 0.72rem;
+            letter-spacing: 0.04em;
+            text-align: center;
+            background-color: rgba(201, 111, 83, 0.08);
+            color: var(--terracotta);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+            margin-top: auto;
+        }
+        .info-badge.alt {
+            background-color: rgba(43, 92, 143, 0.08);
+            color: #2b5c8f;
+        }
+
+        /* Consensus Lists */
+        .agreement-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+        .agreement-list li {
+            position: relative;
+            font-size: 0.82rem;
+            line-height: 1.55;
+            color: var(--text-dark);
+            margin-bottom: 14px;
+            padding-left: 20px;
+            font-weight: 300;
+        }
+        .agreement-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4a755d;
+            font-weight: bold;
+        }
+
+        /* Cover & Swipe hints */
+        .cover-slide {
+            align-items: center;
+            text-align: center;
+            justify-content: center;
+        }
+        .cover-slide .divider {
+            margin: 15px auto 25px;
+        }
+
+        .swipe-hint {
+            margin-top: 35px;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            animation: bounce 2s infinite;
+        }
+        .swipe-hint .chevron {
+            display: block;
+            transform: rotate(180deg);
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+            color: var(--terracotta);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Politics Slide specific CSS */
+        .politics-slide {
+            justify-content: flex-start !important;
+        }
+        .slide-subtitle-small {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .party-selectors {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 4px;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 25; /* Keep on top of tap zone */
+        }
+
+        .party-btn {
+            background-color: var(--warm-sand);
+            border: 1px solid rgba(31, 42, 56, 0.05);
+            padding: 6px 2px;
+            border-radius: 4px;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all 0.2s;
+            outline: none;
+        }
+        .party-btn.active {
+            background-color: var(--deep-slate);
+            color: white;
+            border-color: var(--deep-slate);
+        }
+
+        .party-card-container {
+            position: relative;
+            flex: 1;
+            min-height: 180px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            z-index: 25;
+        }
+
+        .party-card {
+            position: absolute;
+            inset: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+        }
+        .party-card.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .party-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--deep-slate);
+            margin-bottom: 6px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+        }
+
+        .party-desc {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-weight: 300;
+        }
+
+        .party-detail {
+            font-size: 0.72rem;
+            line-height: 1.4;
+            color: var(--text-muted);
+            background-color: var(--warm-linen);
+            padding: 8px 10px;
+            border-left: 2px solid var(--sand-gold);
+            font-style: italic;
+        }
+
+        /* Interactive Poll CSS */
+        .poll-slide {
+            justify-content: flex-start !important;
+        }
+
+        .poll-widget {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 15px 0;
+            position: relative;
+            z-index: 25; /* on top of tap-zone */
+        }
+
+        .poll-option {
+            background-color: var(--warm-sand);
+            border: 1px solid var(--border-color);
+            padding: 12px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .poll-option:hover {
+            border-color: var(--sand-gold);
+        }
+        .poll-option.selected {
+            border-color: var(--terracotta);
+            background-color: white;
+        }
+
+        .poll-option-label {
+            font-size: 0.78rem;
+            font-weight: 400;
+            color: var(--text-dark);
+            position: relative;
+            z-index: 3;
+            display: block;
+            pointer-events: none;
+        }
+
+        .poll-result-bar {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .poll-result-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 0%;
+            transition: width 0.8s cubic-bezier(0.1, 0.8, 0.2, 1);
+            z-index: 1;
+        }
+        .fill-camp1 { background-color: rgba(201, 111, 83, 0.12); }
+        .fill-camp2 { background-color: rgba(43, 92, 143, 0.12); }
+        .fill-nuance { background-color: rgba(74, 117, 93, 0.12); }
+        .fill-sans-avis { background-color: rgba(92, 104, 117, 0.12); }
+
+        .poll-result-percentage {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Show results on parent state class */
+        .poll-widget.voted .poll-result-bar {
+            opacity: 1;
+        }
+        .poll-widget.voted .poll-option {
+            cursor: default;
+        }
+
+        .reset-vote-btn {
+            display: none;
+            margin: 0 auto;
+            background: none;
+            border: none;
+            color: var(--terracotta);
+            font-family: 'Jost', sans-serif;
+            font-size: 0.72rem;
+            text-decoration: underline;
+            cursor: pointer;
+            position: relative;
+            z-index: 25;
+            outline: none;
+        }
+
+        .poll-disclaimer {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: auto;
+        }
+
+        /* Sources slide CSS styling */
+        .sources-slide {
+            justify-content: flex-start !important;
+        }
+
+        .sources-list-container {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 12px;
+            padding-right: 5px;
+            position: relative;
+            z-index: 25;
+            /* Thin premium scrollbar */
+            scrollbar-width: thin;
+            scrollbar-color: var(--sand-gold) transparent;
+        }
+        .sources-list-container::-webkit-scrollbar {
+            width: 3px;
+        }
+        .sources-list-container::-webkit-scrollbar-thumb {
+            background-color: var(--sand-gold);
+            border-radius: 2px;
+        }
+
+        .sources-list {
+            list-style: none;
+        }
+
+        .source-link {
+            display: flex;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-dark);
+            padding: 8px;
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.2s;
+            border-radius: 4px;
+            margin-bottom: 4px;
+            position: relative;
+            z-index: 25;
+        }
+        .source-link:hover {
+            background-color: var(--warm-sand);
+        }
+
+        .source-num {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--terracotta);
+        }
+
+        .source-title {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--deep-slate);
+        }
+
+        .source-desc {
+            display: block;
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+            font-weight: 300;
+            line-height: 1.3;
+        }
+
+        .note-box {
+            font-size: 0.65rem;
+            line-height: 1.4;
+            color: var(--text-muted);
+            background-color: var(--warm-sand);
+            padding: 8px 10px;
+            border-radius: 4px;
+            margin-top: auto;
+        }
+
+        /* Bottom Controls Bar */
+        .story-controls-bottom {
+            height: 44px;
+            border-top: 1px solid rgba(31, 42, 56, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            background-color: var(--warm-linen);
+            position: relative;
+            z-index: 20;
+        }
+
+        .control-btn {
+            background: none;
+            border: none;
+            font-size: 0.95rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.2s;
+            outline: none;
+            position: relative;
+            z-index: 25; /* on top of tap zone */
+        }
+        .control-btn:hover {
+            color: var(--terracotta);
+        }
+
+        .page-indicator {
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+    </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="logo">
-                <h1>LA TOILE NOMADE</h1>
-            </div>
-            <ul class="nav-links">
-                <li><a href="#concept">Concept</a></li>
-                <li><a href="#univers-visuel">Univers Visuel</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+    <!-- Story Container -->
+    <div id="story-container">
+        <!-- Progress Indicators -->
+        <div class="progress-container">
+            <div class="progress-bar-segment"><div class="progress-bar-fill"></div></div>
+            <div class="progress-bar-segment"><div class="progress-bar-fill"></div></div>
+            <div class="progress-bar-segment"><div class="progress-bar-fill"></div></div>
+            <div class="progress-bar-segment"><div class="progress-bar-fill"></div></div>
+            <div class="progress-bar-segment"><div class="progress-bar-fill"></div></div>
+            <div class="progress-bar-segment"><div class="progress-bar-fill"></div></div>
+            <div class="progress-bar-segment"><div class="progress-bar-fill"></div></div>
+            <div class="progress-bar-segment"><div class="progress-bar-fill"></div></div>
+            <div class="progress-bar-segment"><div class="progress-bar-fill"></div></div>
+            <div class="progress-bar-segment"><div class="progress-bar-fill"></div></div>
         </div>
-    </nav>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <h2>Quand l'éphémère devient architecture</h2>
-            <p>Des structures de réception pensées comme de véritables architectures éphémères</p>
-        </div>
-    </section>
+        <!-- Tap zones for navigation -->
+        <div class="tap-zone left" id="tap-left"></div>
+        <div class="tap-zone right" id="tap-right"></div>
 
-    <!-- Concept Section -->
-    <section id="concept" class="concept">
-        <div class="container">
-            <h2>Notre Positionnement Éditorial</h2>
-            
-            <div class="concept-grid">
-                <div class="concept-item">
-                    <h3>L'élégance des structures</h3>
-                    <p>La Toile Nomade s'exprime comme une marque de structures de réception haut de gamme, à la croisée de l'architecture, de l'événementiel et du paysage.</p>
+        <!-- Slides Wrapper -->
+        <div id="slides-wrapper">
+
+            <!-- Slide 1: Cover -->
+            <section class="slide active" id="slide-1">
+                <div class="slide-content cover-slide">
+                    <span class="slide-eyebrow">DÉBAT CITOYEN</span>
+                    <h1 class="slide-title">🌍<br>Sommes-nous<br>trop nombreux<br>sur Terre ?</h1>
+                    <div class="divider"></div>
+                    <p class="slide-description">Un débat de fond, deux camps majeurs.<br>Prenez le temps de vous faire votre propre idée.</p>
+                    <div class="swipe-hint">
+                        <span class="chevron">▲</span>
+                        <p>Appuyez à droite pour commencer</p>
+                    </div>
                 </div>
-                
-                <div class="concept-item">
-                    <h3>Ton de communication</h3>
-                    <ul>
-                        <li>Professionnel, sans être institutionnel</li>
-                        <li>Chaleureux, sans être familier</li>
-                        <li>Assuré, sans arrogance</li>
-                        <li>Sobre, jamais commercial agressif</li>
+            </section>
+
+            <!-- Slide 2: Intro -->
+            <section class="slide" id="slide-2">
+                <div class="slide-content intro-slide">
+                    <span class="slide-eyebrow">INTRODUCTION</span>
+                    <h2 class="slide-heading">Pourquoi la question se pose-t-elle ?</h2>
+                    <p class="slide-text">C'est une question récurrente pour expliquer les défis majeurs de notre époque : <strong>la faim</strong>, le <strong>mal-logement</strong> ou la <strong>tension extrême sur les ressources naturelles</strong>.</p>
+                    <p class="slide-text text-highlight">Pourtant, les experts mondiaux (démographes, écologues, économistes) sont loin d'être d'accord.</p>
+                    <p class="slide-text text-muted">Explorons les deux grandes visions du monde qui s'affrontent, nourries par des données réelles.</p>
+                </div>
+            </section>
+
+            <!-- Slide 3: Camp 1 - Pression (Part 1) -->
+            <section class="slide" id="slide-3">
+                <div class="slide-content camp1-slide">
+                    <span class="slide-eyebrow color-camp1">🔴 CAMP 1</span>
+                    <h2 class="slide-heading">"Oui, la pression démographique est un vrai problème"</h2>
+                    <p class="slide-text">Ce camp soutient que la croissance physique de la population mondiale dépasse les limites physiques du système terrestre.</p>
+                    <div class="argument-card">
+                        <div class="arg-header">📈 Croissance spectaculaire</div>
+                        <p class="arg-body">La population mondiale est passée de <strong>1 milliard</strong> en 1800 à plus de <strong>8 milliards</strong> aujourd'hui. Une telle vélocité met en péril les écosystèmes fragiles.</p>
+                    </div>
+                    <div class="argument-card">
+                        <div class="arg-header">💧 Ressources non renouvelables</div>
+                        <p class="arg-body">Certaines ressources cruciales ne se renouveilent pas à notre échelle : terres arables, minerais ou eau douce dans les zones sèches.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 4: Camp 1 - Pression (Part 2) -->
+            <section class="slide" id="slide-4">
+                <div class="slide-content camp1-slide">
+                    <span class="slide-eyebrow color-camp1">🔴 CAMP 1 (SUITE)</span>
+                    <h2 class="slide-heading">Impact global &amp; limites physiques</h2>
+                    <div class="argument-card">
+                        <div class="arg-header">🔥 Effet d'échelle direct</div>
+                        <p class="arg-body">Plus d'habitants signifie mécaniquement plus d'émissions de CO2, de consommation d'énergie et de déforestation, même à niveau de vie individuel stable.</p>
+                    </div>
+                    <div class="argument-card">
+                        <div class="arg-header">🌍 Limites de croissance</div>
+                        <p class="arg-body">Cette vision s'inscrit dans la lignée du rapport <em>"Les limites à la croissance"</em> du Club de Rome (1972) modélisant l'épuisement inévitable de notre planète.</p>
+                    </div>
+                    <div class="info-badge">Pénuries locales déjà visibles : Sahel, Asie du Sud.</div>
+                </div>
+            </section>
+
+            <!-- Slide 5: Camp 2 - Répartition (Part 1) -->
+            <section class="slide" id="slide-5">
+                <div class="slide-content camp2-slide">
+                    <span class="slide-eyebrow color-camp2">🔵 CAMP 2</span>
+                    <h2 class="slide-heading">"Non, le problème c'est la répartition, pas le nombre"</h2>
+                    <p class="slide-text">Ce camp estime que la Terre produit suffisamment, mais que les injustices et les modes de consommation bloquent tout.</p>
+                    <div class="argument-card alt">
+                        <div class="arg-header">🌾 Potentiel agricole colossal</div>
+                        <p class="arg-body">Selon la FAO, l'agriculture mondiale pourrait nourrir <strong>10 milliards de personnes</strong> si les cultures étaient dédiées à l'alimentation humaine directe (et non au bétail).</p>
+                    </div>
+                    <div class="argument-card alt">
+                        <div class="arg-header">🏛️ Théorie d'Amartya Sen</div>
+                        <p class="arg-body">Le Prix Nobel d'Économie a démontré que les famines découlent de l'inégalité d'accès (pertes de revenus, droits de marché) et non de pénuries physiques de nourriture.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 6: Camp 2 - Répartition (Part 2) -->
+            <section class="slide" id="slide-6">
+                <div class="slide-content camp2-slide">
+                    <span class="slide-eyebrow color-camp2">🔵 CAMP 2 (SUITE)</span>
+                    <h2 class="slide-heading">L'empreinte des pays riches</h2>
+                    <div class="argument-card alt">
+                        <div class="arg-header">⚡ Disparité climatique béante</div>
+                        <p class="arg-body">Les pays à hauts revenus consomment en moyenne <strong>6 fois plus de matières premières</strong> et génèrent <strong>10 fois plus d'impact climatique</strong> par habitant que les pays pauvres.</p>
+                    </div>
+                    <div class="argument-card alt">
+                        <div class="arg-header">📉 Concentration du carbone</div>
+                        <p class="arg-body">Les <strong>7% les plus riches</strong> sont responsables de près de <strong>50%</strong> des émissions de CO2 mondiales, tandis que les 50% les plus pauvres n'en émettent que 7%.</p>
+                    </div>
+                    <div class="info-badge alt">Un héritage néo-malthusien disputé par l'histoire.</div>
+                </div>
+            </section>
+
+            <!-- Slide 7: Consensus -->
+            <section class="slide" id="slide-7">
+                <div class="slide-content consensus-slide">
+                    <span class="slide-eyebrow color-agreement">🤝 TERRAIN D'ENTENTE</span>
+                    <h2 class="slide-heading">Ce sur quoi tout le monde s'accorde</h2>
+                    <p class="slide-text">Derrière le conflit idéologique, trois certitudes scientifiques partagées :</p>
+                    <ul class="agreement-list">
+                        <li>
+                            <strong>1. Limites écologiques réelles :</strong>
+                            Le climat, la biodiversité et l'eau douce subissent des pressions réelles d'origine humaine.
+                        </li>
+                        <li>
+                            <strong>2. Problème de la surconsommation :</strong>
+                            L'empreinte écologique par habitant dans les pays riches est insoutenable à long terme, peu importe la population globale.
+                        </li>
+                        <li>
+                            <strong>3. Interaction constante :</strong>
+                            Répartition des richesses et volume de population s'influencent mutuellement : ce n'est pas l'un OU l'autre.
+                        </li>
                     </ul>
                 </div>
-                
-                <div class="concept-item">
-                    <h3>Niveau de langage</h3>
-                    <p>Langage courant, clair et accessible. Phrases relativement courtes, pas de jargon technique inutile, pas de superlatifs excessifs. Le discours doit être compris par tous, tout en restant exigeant.</p>
-                </div>
+            </section>
 
-                <div class="concept-item">
-                    <h3>Vocabulaire à privilégier</h3>
-                    <ul>
-                        <li>Structure</li>
-                        <li>Implantation</li>
-                        <li>Volumes</li>
-                        <li>Ambiance</li>
-                        <li>Esthétique</li>
-                        <li>Harmonie</li>
-                    </ul>
+            <!-- Slide 8: Partis Politiques (Interactive widget) -->
+            <section class="slide" id="slide-8">
+                <div class="slide-content politics-slide">
+                    <span class="slide-eyebrow">🏛️ DEBAT FRANÇAIS</span>
+                    <h2 class="slide-heading" style="margin-bottom:0.4rem;">Les grilles de lecture de nos partis</h2>
+                    <p class="slide-subtitle-small">En France, le débat public se focalise sur la baisse de la natalité. Sélectionnez un courant pour comprendre sa vision :</p>
+
+                    <!-- Tab / Selector buttons -->
+                    <div class="party-selectors">
+                        <button class="party-btn active" data-party="rn">RN</button>
+                        <button class="party-btn" data-party="renaissance">RE</button>
+                        <button class="party-btn" data-party="lr">LR</button>
+                        <button class="party-btn" data-party="lfi">LFI</button>
+                        <button class="party-btn" data-party="eelv">EELV</button>
+                        <button class="party-btn" data-party="ps">PS</button>
+                    </div>
+
+                    <!-- Party Card Container -->
+                    <div class="party-card-container">
+                        <!-- RN Card -->
+                        <div class="party-card active" id="card-rn">
+                            <h3 class="party-name">Rassemblement National</h3>
+                            <p class="party-desc">Il met l'accent sur le déclin démographique national qu'il lie directement à l'immigration, qu'il souhaite réduire fortement.</p>
+                            <div class="party-detail">Dénonce une « immigration de peuplement » qui viendrait compenser la baisse de natalité européenne.</div>
+                        </div>
+                        <!-- Renaissance Card -->
+                        <div class="party-card" id="card-renaissance">
+                            <h3 class="party-name">Renaissance (E. Macron)</h3>
+                            <p class="party-desc">A porté en 2024 l'idée d'un <strong>« réarmement démographique »</strong> pour relancer la natalité française.</p>
+                            <div class="party-detail">Mesures : un nouveau congé de naissance mieux rémunéré et un plan d'action de lutte contre l'infertilité.</div>
+                        </div>
+                        <!-- LR Card -->
+                        <div class="party-card" id="card-lr">
+                            <h3 class="party-name">Les Républicains</h3>
+                            <p class="party-desc">S'inscrivent historiquement dans une politique familiale nataliste traditionnelle.</p>
+                            <div class="party-detail">Soutiennent la relance des naissances mais ont critiqué la version gouvernementale du congé de naissance, jugée moins protectrice.</div>
+                        </div>
+                        <!-- LFI Card -->
+                        <div class="party-card" id="card-lfi">
+                            <h3 class="party-name">La France Insoumise</h3>
+                            <p class="party-desc">Rejette le sujet démographique et pose le problème en termes de <strong>répartition des richesses</strong>.</p>
+                            <div class="party-detail">Propose une « planification écologique » forte : taxer les super-riches et appliquer la « règle verte » pour préserver la nature.</div>
+                        </div>
+                        <!-- EELV Card -->
+                        <div class="party-card" id="card-eelv">
+                            <h3 class="party-name">Les Écologistes (EELV)</h3>
+                            <p class="party-desc">Seul courant à aborder la surpopulation mondiale et la décroissance (notamment via des motions en 2004).</p>
+                            <div class="party-detail">Le sujet reste sensible et difficile à assumer électoralement. Sandrine Rousseau a fortement critiqué le « réarmement » gouvernemental.</div>
+                        </div>
+                        <!-- PS Card -->
+                        <div class="party-card" id="card-ps">
+                            <h3 class="party-name">Parti Socialiste</h3>
+                            <p class="party-desc">Se positionne historiquement en faveur de politiques familiales et de services publics solides.</p>
+                            <div class="party-detail">Rejette la rhétorique nataliste à caractère identitaire de l'extrême droite et prône la justice sociale pour les foyers.</div>
+                        </div>
+                    </div>
+                    <div style="font-size:0.6rem; color:var(--text-muted); text-align:center; margin-top:0.4rem;">
+                        Positions présentées de façon descriptive et neutre.
+                    </div>
                 </div>
-            </div>
+            </section>
+
+            <!-- Slide 9: Poll / Sondage -->
+            <section class="slide" id="slide-9">
+                <div class="slide-content poll-slide">
+                    <span class="slide-eyebrow">📊 INTERACTIF</span>
+                    <h2 class="slide-heading">Et vous, qu'en pensez-vous ?</h2>
+                    <p class="slide-text">Après avoir exploré ces deux visions, quelle est votre sensibilité sur ce sujet complexe ?</p>
+
+                    <!-- Poll Widget -->
+                    <div class="poll-widget" id="poll-widget">
+                        <!-- Option 1 -->
+                        <div class="poll-option" data-option="camp1">
+                            <span class="poll-option-label">🔴 Plutôt d'accord avec le Camp 1 (Pression)</span>
+                            <div class="poll-result-bar">
+                                <div class="poll-result-fill fill-camp1"></div>
+                                <span class="poll-result-percentage">0%</span>
+                            </div>
+                        </div>
+                        <!-- Option 2 -->
+                        <div class="poll-option" data-option="camp2">
+                            <span class="poll-option-label">🔵 Plutôt d'accord avec le Camp 2 (Répartition)</span>
+                            <div class="poll-result-bar">
+                                <div class="poll-result-fill fill-camp2"></div>
+                                <span class="poll-result-percentage">0%</span>
+                            </div>
+                        </div>
+                        <!-- Option 3 -->
+                        <div class="poll-option" data-option="nuance">
+                            <span class="poll-option-label">🤝 Un mélange équilibré des deux</span>
+                            <div class="poll-result-bar">
+                                <div class="poll-result-fill fill-nuance"></div>
+                                <span class="poll-result-percentage">0%</span>
+                            </div>
+                        </div>
+                        <!-- Option 4 -->
+                        <div class="poll-option" data-option="sans-avis">
+                            <span class="poll-option-label">🤷 Sans avis ou indécis</span>
+                            <div class="poll-result-bar">
+                                <div class="poll-result-fill fill-sans-avis"></div>
+                                <span class="poll-result-percentage">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="reset-vote-btn" class="reset-vote-btn">Modifier mon vote</button>
+                    <p class="poll-disclaimer">Vos votes sont stockés localement et confidentiels. Participez pour voir la répartition !</p>
+                </div>
+            </section>
+
+            <!-- Slide 10: Conclusion & Sources -->
+            <section class="slide" id="slide-10">
+                <div class="slide-content sources-slide">
+                    <span class="slide-eyebrow">📚 SOURCES &amp; RECHERCHES</span>
+                    <h2 class="slide-heading">Pour aller plus loin...</h2>
+                    <p class="slide-text" style="font-size:0.75rem; margin-bottom:0.6rem;">Le débat s'appuie sur des publications rigoureuses. Vous pouvez approfondir via ces sources :</p>
+
+                    <div class="sources-list-container">
+                        <ul class="sources-list">
+                            <li>
+                                <a href="http://www.ers.usda.gov/data-products/charts-of-note/chart-detail?chartId=108060" target="_blank" class="source-link">
+                                    <span class="source-num">[1]</span>
+                                    <div class="source-content">
+                                        <span class="source-title">USDA Economic Research Service</span>
+                                        <span class="source-desc">Projections de production alimentaire et démographie globale.</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.truthorfiction.com/current-world-food-production-is-enough-to-feed-10-billion-people-starvation-isnt-profitable-to-solve/" target="_blank" class="source-link">
+                                    <span class="source-num">[2]</span>
+                                    <div class="source-content">
+                                        <span class="source-title">FAO / Truth or Fiction</span>
+                                        <span class="source-desc">Analyse sur la capacité de production pour 10 milliards d'individus.</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.britannica.com/topic/Poverty-and-Famines-An-Essay-on-Entitlement-and-Deprivation" target="_blank" class="source-link">
+                                    <span class="source-num">[3]</span>
+                                    <div class="source-content">
+                                        <span class="source-title">Amartya Sen — Poverty and Famines</span>
+                                        <span class="source-desc">Explications sur l'accès aux droits alimentaires (1981).</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.unep.org/news-and-stories/press-release/rich-countries-use-six-times-more-resources-generate-10-times" target="_blank" class="source-link">
+                                    <span class="source-num">[4]</span>
+                                    <div class="source-content">
+                                        <span class="source-title">ONU Environnement (UNEP)</span>
+                                        <span class="source-desc">Rapport 2024 sur l'impact de la consommation des pays riches.</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://e360.yale.edu/features/consumption-dwarfs-population-as-main-environmental-threat" target="_blank" class="source-link">
+                                    <span class="source-num">[5]</span>
+                                    <div class="source-content">
+                                        <span class="source-title">Yale Environment 360</span>
+                                        <span class="source-desc">Étude sur le rôle de la consommation par rapport à la démographie.</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.clubofrome.org/publication/the-limits-to-growth/" target="_blank" class="source-link">
+                                    <span class="source-num">[6]</span>
+                                    <div class="source-content">
+                                        <span class="source-title">Club de Rome — The Limits to Growth</span>
+                                        <span class="source-desc">Modèle 1972 sur les limites biophysiques de la planète.</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.france24.com/fr/info-en-continu/20260114-la-d%C3%A9mographie-un-enjeu-pour-une-campagne-pr%C3%A9sidentielle" target="_blank" class="source-link">
+                                    <span class="source-num">[7]</span>
+                                    <div class="source-content">
+                                        <span class="source-title">France 24 (2026)</span>
+                                        <span class="source-desc">L'enjeu de la démographie dans les débats politiques français.</span>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Footnote explanation -->
+                    <div class="note-box">
+                        <strong>Précision scientifique :</strong> Le chiffre de 10 milliards de personnes nourries dépend des calories brutes vs. réelles destinées à l'alimentation humaine directe.
+                    </div>
+                </div>
+            </section>
+
         </div>
-    </section>
 
-    <!-- Univers Visuel Section -->
-    <section id="univers-visuel" class="univers-visuel">
-        <div class="container">
-            <h2>Univers Visuel</h2>
-            
-            <div class="univers-grid">
-                <div class="univers-item">
-                    <h3>Vues d'ensemble</h3>
-                    <ul>
-                        <li>Tentes stretch dans leur environnement</li>
-                        <li>Dialogue entre structure et paysage</li>
-                        <li>Espaces ouverts, respirants</li>
-                    </ul>
-                </div>
-
-                <div class="univers-item">
-                    <h3>Détails</h3>
-                    <ul>
-                        <li>Tension des toiles</li>
-                        <li>Ancrages</li>
-                        <li>Plancher</li>
-                        <li>Guirlandes guinguettes</li>
-                        <li>Matières et textures</li>
-                    </ul>
-                </div>
-
-                <div class="univers-item">
-                    <h3>Ambiances</h3>
-                    <ul>
-                        <li>Lumière naturelle privilégiée</li>
-                        <li>Ambiance de fin de journée</li>
-                        <li>Scènes de réception sobres, non surchargées</li>
-                    </ul>
-                </div>
-
-                <div class="univers-item">
-                    <h3>Traitement photographique</h3>
-                    <ul>
-                        <li>Lumière naturelle privilégiée</li>
-                        <li>Teintes douces et équilibrées</li>
-                        <li>Contrastes modérés</li>
-                        <li>Colorimétrie homogène sur l'ensemble des supports</li>
-                    </ul>
-                </div>
-
-                <div class="univers-item">
-                    <h3>Cadrages & composition</h3>
-                    <ul>
-                        <li>Plans larges et lisibles</li>
-                        <li>Lignes horizontales et verticales maîtrisées</li>
-                        <li>Peu de personnages, jamais posés</li>
-                        <li>Priorité à l'espace plutôt qu'à l'animation</li>
-                    </ul>
-                </div>
-
-                <div class="univers-item">
-                    <h3>Personnes & usages</h3>
-                    <ul>
-                        <li>Présence humaine possible mais discrète</li>
-                        <li>Personnes en situation, jamais en pose</li>
-                        <li>Aucun portrait isolé</li>
-                        <li>Pas de foule dense ou désordonnée</li>
-                    </ul>
-                </div>
-            </div>
+        <!-- Audio toggle or Pause control at bottom (Optional premium feature) -->
+        <div class="story-controls-bottom">
+            <button id="pause-btn" class="control-btn" title="Pause / Reprendre">⏸</button>
+            <span class="page-indicator" id="page-num">1 / 10</span>
         </div>
-    </section>
+    </div>
 
-    <!-- Values Section -->
-    <section class="values">
-        <div class="container">
-            <h2>Nos Principes Fondamentaux</h2>
-            
-            <div class="values-content">
-                <div class="value">
-                    <h3>🏗️ Architecturale</h3>
-                    <p>Une exigence architecturale : nos structures sont pensées comme de véritables œuvres architecturales.</p>
-                </div>
-                
-                <div class="value">
-                    <h3>🤝 Humaine</h3>
-                    <p>Une approche sensible et humaine qui privilégie le dialogue entre la structure et son environnement.</p>
-                </div>
-                
-                <div class="value">
-                    <h3>✓ Technique</h3>
-                    <p>Une maîtrise technique rassurante : la qualité est notre garantie.</p>
-                </div>
-                
-                <div class="value">
-                    <h3>🎯 Sobre</h3>
-                    <p>Une sobriété élégante, sans excès marketing. Nous parlons par notre travail plutôt que par nos paroles.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+    <!-- Interactive Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const totalSlides = slides.length;
+            let currentIdx = 0;
+            let isPaused = false;
+            let slideTimer = null;
+            let progressInterval = null;
+            let startTime = null;
+            let elapsedOnPause = 0;
+            const SLIDE_DURATION = 6000; // 6 seconds per slide
 
-    <!-- Call to Action Section -->
-    <section class="cta">
-        <div class="container">
-            <h2>Prêt à créer votre événement ?</h2>
-            <p>Découvrez comment La Toile Nomade peut transformer votre vision en réalité architecturale.</p>
-            <a href="#contact" class="btn btn-primary">Nous contacter</a>
-        </div>
-    </section>
+            const fills = document.querySelectorAll('.progress-bar-fill');
+            const pageNumText = document.getElementById('page-num');
+            const pauseBtn = document.getElementById('pause-btn');
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2>Contactez-nous</h2>
-            <form class="contact-form">
-                <div class="form-group">
-                    <label for="name">Nom</label>
-                    <input type="text" id="name" name="name" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" rows="5" required></textarea>
-                </div>
-                
-                <button type="submit" class="btn btn-primary">Envoyer</button>
-            </form>
-        </div>
-    </section>
+            // Set slide navigation
+            function showSlide(index) {
+                // Clear any running slide transitions & intervals
+                clearTimeout(slideTimer);
+                clearInterval(progressInterval);
+                elapsedOnPause = 0;
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2024 La Toile Nomade. Tous droits réservés.</p>
-            <p>Structures de réception architecturales | Design & Quality</p>
-        </div>
-    </footer>
+                // Index boundary protection
+                if (index < 0) index = 0;
+                if (index >= totalSlides) index = totalSlides - 1;
 
-    <script src="script.js"></script>
+                currentIdx = index;
+
+                // Update active state class on slides
+                slides.forEach((slide, idx) => {
+                    if (idx === currentIdx) {
+                        slide.classList.add('active');
+                    } else {
+                        slide.classList.remove('active');
+                    }
+                });
+
+                // Update progress bar segment visual fills
+                fills.forEach((fill, idx) => {
+                    if (idx < currentIdx) {
+                        fill.style.width = '100%';
+                    } else if (idx > currentIdx) {
+                        fill.style.width = '0%';
+                    } else {
+                        fill.style.width = '0%';
+                    }
+                });
+
+                // Update Page Counter Text
+                pageNumText.textContent = `${currentIdx + 1} / ${totalSlides}`;
+
+                // Resume auto-advance timers if not paused
+                if (!isPaused) {
+                    startSlideTimer(SLIDE_DURATION);
+                }
+            }
+
+            // Slide timer animation logic
+            function startSlideTimer(duration) {
+                startTime = Date.now() - elapsedOnPause;
+                const fill = fills[currentIdx];
+
+                progressInterval = setInterval(() => {
+                    const elapsed = Date.now() - startTime;
+                    const percent = Math.min((elapsed / duration) * 100, 100);
+                    fill.style.width = `${percent}%`;
+
+                    if (percent >= 100) {
+                        clearInterval(progressInterval);
+                        if (currentIdx < totalSlides - 1) {
+                            showSlide(currentIdx + 1);
+                        } else {
+                            // On last slide, pause auto advance at completion
+                            pauseStory();
+                        }
+                    }
+                }, 40);
+            }
+
+            function pauseStory() {
+                isPaused = true;
+                pauseBtn.textContent = '▶';
+                clearInterval(progressInterval);
+                clearTimeout(slideTimer);
+                if (startTime) {
+                    elapsedOnPause = Date.now() - startTime;
+                }
+            }
+
+            function resumeStory() {
+                isPaused = false;
+                pauseBtn.textContent = '⏸';
+                startSlideTimer(SLIDE_DURATION);
+            }
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === 'Space') {
+                    if (currentIdx < totalSlides - 1) {
+                        showSlide(currentIdx + 1);
+                    }
+                } else if (e.key === 'ArrowLeft') {
+                    if (currentIdx > 0) {
+                        showSlide(currentIdx - 1);
+                    }
+                }
+            });
+
+            // Left/Right click zones
+            document.getElementById('tap-left').addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (currentIdx > 0) {
+                    showSlide(currentIdx - 1);
+                }
+            });
+
+            document.getElementById('tap-right').addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (currentIdx < totalSlides - 1) {
+                    showSlide(currentIdx + 1);
+                }
+            });
+
+            // Pause toggle button listener
+            pauseBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (isPaused) {
+                    resumeStory();
+                } else {
+                    pauseStory();
+                }
+            });
+
+            // Touch Swipe controls
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            const storyContainer = document.getElementById('story-container');
+            storyContainer.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            storyContainer.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            }, { passive: true });
+
+            function handleSwipe() {
+                const threshold = 50;
+                if (touchStartX - touchEndX > threshold) {
+                    // Swipe left -> Next slide
+                    if (currentIdx < totalSlides - 1) {
+                        showSlide(currentIdx + 1);
+                    }
+                } else if (touchEndX - touchStartX > threshold) {
+                    // Swipe right -> Prev slide
+                    if (currentIdx > 0) {
+                        showSlide(currentIdx - 1);
+                    }
+                }
+            }
+
+            // Hold-to-pause logic for immersive experience (on mousedown / touchstart)
+            let holdTimer = null;
+            const slidesWrapper = document.getElementById('slides-wrapper');
+
+            slidesWrapper.addEventListener('mousedown', (e) => {
+                // Prevent hold triggering if clicking inside selector buttons or poll options
+                if (e.target.closest('.party-selectors') || e.target.closest('.poll-widget') || e.target.closest('.reset-vote-btn') || e.target.closest('.sources-list-container')) {
+                    return;
+                }
+                holdTimer = setTimeout(() => {
+                    pauseStory();
+                }, 150);
+            });
+
+            slidesWrapper.addEventListener('mouseup', () => {
+                clearTimeout(holdTimer);
+                if (isPaused && pauseBtn.textContent === '⏸') {
+                    resumeStory();
+                }
+            });
+
+            slidesWrapper.addEventListener('touchstart', (e) => {
+                if (e.target.closest('.party-selectors') || e.target.closest('.poll-widget') || e.target.closest('.reset-vote-btn') || e.target.closest('.sources-list-container')) {
+                    return;
+                }
+                holdTimer = setTimeout(() => {
+                    pauseStory();
+                }, 150);
+            }, { passive: true });
+
+            slidesWrapper.addEventListener('touchend', () => {
+                clearTimeout(holdTimer);
+                if (isPaused && pauseBtn.textContent === '⏸') {
+                    resumeStory();
+                }
+            }, { passive: true });
+
+
+            /* ==========================================
+               STEP 4: INTERACTIVE PARTY DECK & POLL
+               ========================================== */
+
+            // 1. Political Party Selection deck
+            const partyButtons = document.querySelectorAll('.party-btn');
+            const partyCards = document.querySelectorAll('.party-card');
+
+            partyButtons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    // Pause the auto-advance cycle when interacting to allow reading
+                    pauseStory();
+
+                    // Update active button state
+                    partyButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    // Show selected party card
+                    const targetParty = btn.getAttribute('data-party');
+                    partyCards.forEach(card => {
+                        if (card.id === `card-${targetParty}`) {
+                            card.classList.add('active');
+                        } else {
+                            card.classList.remove('active');
+                        }
+                    });
+                });
+            });
+
+            // 2. Interactive Animated Voting Poll
+            const pollWidget = document.getElementById('poll-widget');
+            const pollOptions = document.querySelectorAll('.poll-option');
+            const resetVoteBtn = document.getElementById('reset-vote-btn');
+
+            // Default mock poll database distribution
+            const pollVotes = {
+                camp1: 42,
+                camp2: 38,
+                nuance: 15,
+                'sans-avis': 5
+            };
+
+            function calculateAndRenderPercentages(selectedOption = null) {
+                // Total calculation with user's vote included
+                let total = Object.values(pollVotes).reduce((a, b) => a + b, 0);
+                
+                pollOptions.forEach(opt => {
+                    const optionName = opt.getAttribute('data-option');
+                    let votes = pollVotes[optionName];
+                    const percentage = Math.round((votes / total) * 100);
+
+                    // Animate filling progress bars
+                    const fill = opt.querySelector('.poll-result-fill');
+                    const text = opt.querySelector('.poll-result-percentage');
+
+                    fill.style.width = `${percentage}%`;
+                    text.textContent = `${percentage}%`;
+
+                    if (selectedOption && optionName === selectedOption) {
+                        opt.classList.add('selected');
+                    } else {
+                        opt.classList.remove('selected');
+                    }
+                });
+            }
+
+            function handlePollVote(optionSelected) {
+                // Pause the story cycle so the user can see results
+                pauseStory();
+
+                // Store in local storage
+                localStorage.setItem('terre_surpopulation_poll_vote', optionSelected);
+
+                // Increment vote database
+                pollVotes[optionSelected] += 1;
+
+                pollWidget.classList.add('voted');
+                resetVoteBtn.style.display = 'block';
+
+                calculateAndRenderPercentages(optionSelected);
+            }
+
+            // Bind click handler to poll options
+            pollOptions.forEach(opt => {
+                opt.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (pollWidget.classList.contains('voted')) return; // Allow single vote only
+
+                    const optionSelected = opt.getAttribute('data-option');
+                    handlePollVote(optionSelected);
+                });
+            });
+
+            // Bind click handler to reset vote option
+            resetVoteBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                
+                const currentVote = localStorage.getItem('terre_surpopulation_poll_vote');
+                if (currentVote && pollVotes[currentVote] > 0) {
+                    pollVotes[currentVote] -= 1; // Decrement previous selection
+                }
+
+                localStorage.removeItem('terre_surpopulation_poll_vote');
+                pollWidget.classList.remove('voted');
+                resetVoteBtn.style.display = 'none';
+
+                // Reset option selected visuals
+                pollOptions.forEach(opt => {
+                    opt.classList.remove('selected');
+                    opt.querySelector('.poll-result-fill').style.width = '0%';
+                });
+            });
+
+            // LocalStorage checking on load
+            const savedVote = localStorage.getItem('terre_surpopulation_poll_vote');
+            if (savedVote) {
+                // Simulate existing selection
+                pollVotes[savedVote] += 1;
+                pollWidget.classList.add('voted');
+                resetVoteBtn.style.display = 'block';
+                calculateAndRenderPercentages(savedVote);
+            }
+
+            // Initialize Story
+            showSlide(0);
+        });
+    </script>
 </body>
 </html>
