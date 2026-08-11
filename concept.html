@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Maison & Notre Concept — La Toile Nomade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --nomade-dark: #1b1f24;
+    --nomade-mid: #3d342c;
+    --nomade-clair: #8a6d4d;
+    --nomade-gold: #c5a880;
+    --nomade-gold-pale: #e8dcc4;
+    --nomade-creme: #fcf9f5;
+    --nomade-creme-fonce: #ebdcc9;
+    --nomade-blanc: #ffffff;
+    --nomade-terracotta: #aa6b4f;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--nomade-creme);
+    color: var(--nomade-dark);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVIGATION ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 5vw;
+    background: transparent;
+    transition: background 0.4s, box-shadow 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(27, 31, 36, 0.98);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+    backdrop-filter: blur(8px);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 600; letter-spacing: 0.1em;
+    color: var(--nomade-creme); text-decoration: none;
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--nomade-gold); font-weight: 300; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+  .nav-links a {
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--nomade-gold-pale); text-decoration: none;
+    transition: color 0.25s;
+    font-weight: 400;
+  }
+  .nav-links a:hover, .nav-links .active { color: var(--nomade-gold); }
+
+  .nav-lang {
+    font-size: 0.72rem; letter-spacing: 0.15em; color: var(--nomade-gold-pale);
+    text-decoration: none; padding: 0 0.5rem;
+  }
+  .nav-lang:hover { color: var(--nomade-gold); }
+
+  .nav-cta {
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 0.6rem 1.4rem;
+    border: 1px solid var(--nomade-gold);
+    color: var(--nomade-gold) !important;
+    transition: background 0.25s, color 0.25s !important;
+    font-weight: 500;
+  }
+  .nav-cta:hover { background: var(--nomade-gold) !important; color: var(--nomade-dark) !important; }
+
+  /* Mobile menu */
+  .mobile-menu-btn {
+    display: none;
+    background: none; border: none;
+    cursor: pointer;
+  }
+  .mobile-menu-btn span {
+    display: block; width: 25px; height: 2px;
+    background: var(--nomade-gold); margin: 5px 0;
+    transition: 0.3s;
+  }
+
+  /* ===== INNER HERO ===== */
+  #inner-hero {
+    position: relative; height: 50vh; min-height: 350px;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1b1f24 0%, #3d342c 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 5vw; max-width: 900px;
+    animation: fadeUp 1.2s ease both;
+    margin-top: 5rem;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--nomade-gold); margin-bottom: 1.2rem; font-weight: 500;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 300; line-height: 1.15;
+    color: var(--nomade-creme);
+  }
+  .hero-title em { font-style: italic; color: var(--nomade-gold-pale); font-weight: 300; }
+
+  /* ===== SECTION CONCEPT ===== */
+  .section-concept {
+    padding: 8rem 5vw;
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 6rem;
+    align-items: flex-start;
+  }
+  .section-eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--nomade-terracotta); margin-bottom: 1rem; font-weight: 500;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--nomade-terracotta); }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 300; line-height: 1.2;
+    color: var(--nomade-dark); margin-bottom: 1.8rem;
+  }
+  .section-title em { font-style: italic; color: var(--nomade-clair); font-weight: 300; }
+
+  .rich-text p {
+    font-size: 0.95rem; line-height: 1.9; color: var(--nomade-mid);
+    font-weight: 300; margin-bottom: 1.8rem;
+  }
+  .rich-text strong {
+    color: var(--nomade-dark); font-weight: 500;
+  }
+  .divider { width: 48px; height: 2px; background: var(--nomade-gold); margin: 2rem 0; }
+
+  .concept-side-box {
+    background: #f5eedf;
+    padding: 3rem;
+    border-left: 3px solid var(--nomade-gold);
+    position: sticky; top: 8rem;
+  }
+  .side-box-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400; color: var(--nomade-dark);
+    margin-bottom: 1.2rem;
+  }
+  .side-box-text {
+    font-size: 0.85rem; line-height: 1.8; color: var(--nomade-mid);
+    font-weight: 300; margin-bottom: 1.5rem;
+  }
+  .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+  .bullet-list li {
+    font-size: 0.82rem; color: var(--nomade-dark); font-weight: 400;
+    display: flex; align-items: center; gap: 0.6rem; letter-spacing: 0.05em;
+  }
+  .bullet-list li::before {
+    content: '✓'; color: var(--nomade-terracotta); font-weight: bold;
+  }
+
+  /* ===== SECTION: L'ÉQUIPE ===== */
+  #team-section {
+    background: var(--nomade-dark); color: var(--nomade-creme);
+    padding: 8rem 5vw;
+  }
+  .team-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+    max-width: 1300px; margin: 4rem auto 0;
+  }
+  .team-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(197, 168, 128, 0.15);
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+  .team-card:hover { border-color: var(--nomade-gold); }
+  .team-avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, #3d342c, #8a6d4d);
+    margin: 0 auto 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--nomade-gold);
+  }
+  .team-avatar span {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--nomade-gold-pale);
+  }
+  .team-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 400; color: var(--nomade-gold); margin-bottom: 0.4rem;
+  }
+  .team-role {
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--nomade-gold-pale); font-weight: 500; margin-bottom: 1rem;
+  }
+  .team-desc {
+    font-size: 0.82rem; line-height: 1.7; color: #a29587; font-weight: 300;
+  }
+
+  /* ===== SECTION: FRANCHISE ===== */
+  #franchise-section {
+    padding: 8rem 5vw; background: #ebdcc9;
+  }
+  .franchise-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    align-items: center;
+  }
+  .franchise-visual {
+    width: 100%; aspect-ratio: 1.1/1;
+    background: linear-gradient(135deg, #1b1f24 0%, #3d342c 100%);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--nomade-dark); padding: 5rem 5vw 3rem;
+    border-top: 1px solid rgba(197, 168, 128, 0.1);
+    color: var(--nomade-gold-pale);
+  }
+  .footer-inner {
+    max-width: 1300px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.5fr; gap: 4rem;
+    margin-bottom: 4rem;
+  }
+  .footer-col-brand .footer-logo {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--nomade-blanc);
+    letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; display: block; margin-bottom: 1.5rem;
+  }
+  .footer-col-brand .footer-logo span { color: var(--nomade-gold); }
+  .footer-col-brand p { font-size: 0.85rem; line-height: 1.8; color: #a29587; font-weight: 300; }
+
+  .footer-title {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--nomade-gold); font-weight: 600; margin-bottom: 1.8rem;
+  }
+  .footer-links-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+  .footer-links-list a {
+    font-size: 0.8rem; color: #a29587; text-decoration: none; transition: color 0.25s;
+    font-weight: 300;
+  }
+  .footer-links-list a:hover { color: var(--nomade-gold); }
+
+  .footer-contact-info { display: flex; flex-direction: column; gap: 1rem; }
+  .footer-contact-item { display: flex; gap: 0.8rem; align-items: flex-start; font-size: 0.8rem; color: #a29587; }
+  .footer-contact-item svg { width: 16px; height: 16px; fill: none; stroke: var(--nomade-gold); stroke-width: 1.5; flex-shrink: 0; margin-top: 2px; }
+
+  .footer-bottom {
+    max-width: 1300px; margin: 0 auto;
+    padding-top: 2.5rem; border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-copy { font-size: 0.75rem; color: #6b6359; letter-spacing: 0.04em; }
+  .footer-legal-links { display: flex; gap: 2rem; }
+  .footer-legal-links a { font-size: 0.75rem; color: #6b6359; text-decoration: none; transition: color 0.2s; }
+  .footer-legal-links a:hover { color: var(--nomade-gold-pale); }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    .section-concept, .franchise-inner { grid-template-columns: 1fr; gap: 4rem; }
+    .concept-side-box { position: static; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 1rem 5vw; }
+    .nav-links {
+      position: fixed; top: 0; right: -100%; width: 280px; height: 100vh;
+      background: var(--nomade-dark); flex-direction: column; gap: 2rem;
+      padding: 6rem 3rem 3rem; transition: right 0.4s ease;
+      box-shadow: -10px 0 30px rgba(0,0,0,0.2);
+      align-items: flex-start;
+    }
+    .nav-links.active { right: 0; }
+    .mobile-menu-btn { display: block; z-index: 101; }
+    .mobile-menu-btn.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .mobile-menu-btn.active span:nth-child(2) { opacity: 0; }
+    .mobile-menu-btn.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .team-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .section-concept, #team-section, #franchise-section { padding: 5rem 5vw; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav id="navbar">
+  <a class="nav-logo" href="index.html">La Toile <span>Nomade</span></a>
+  <button class="mobile-menu-btn" id="mobile-btn" aria-label="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="concept.html" class="active">Notre Concept</a></li>
+    <li><a href="prestations.html">Structures</a></li>
+    <li><a href="reseau.html">Notre Réseau</a></li>
+    <li><a href="contact.html" class="nav-cta">Demande de devis</a></li>
+    <li>
+      <a href="#" class="nav-lang">FR</a>|
+      <a href="#" class="nav-lang">EN</a>
+    </li>
+  </ul>
+</nav>
+
+<!-- ===== INNER HERO ===== -->
+<section id="inner-hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Philosophie & Vision</p>
+    <h1 class="hero-title">L'art d'implanter la poésie<br><em>au cœur des paysages</em></h1>
+  </div>
+</section>
+
+<!-- ===== CONCEPT DETAILS ===== -->
+<section class="section-concept">
+  <div class="rich-text reveal">
+    <p class="section-eyebrow">Origine & Excellence</p>
+    <h2 class="section-title">Le manifeste de <em>l'architecture éphémère</em></h2>
+    <p>La Toile Nomade est née d'une intuition forte : les structures événementielles traditionnelles manquent d’âme, de perspective et d'ouverture. Nous avons voulu réinventer cet espace de liberté en créant des structures de réception d'exception, pensées comme de véritables architectures éphémères.</p>
+
+    <p>Notre démarche artistique et technique repose sur <strong>la tension et la ligne</strong>. Inspirés des formes organiques que l'on observe dans la nature (courbes de dunes, voiles de navires, dômes naturels), nous concevons des espaces qui se fondent silencieusement dans le paysage, tout en y apportant une élégance sculpturale incomparable.</p>
+
+    <p>Le secret de notre signature esthétique réside dans l'utilisation de matériaux d'une noblesse rare. Nos mâts de soutien ne sont pas de simples tubes métalliques : ce sont des <strong>troncs d'eucalyptus brut importés d'Afrique du Sud</strong>, choisis individuellement pour leur courbure naturelle, leur robustesse et leur texture chaleureuse. Cette authenticité végétale crée un contraste saisissant avec la technicité ultra-moderne de nos toiles tendues à mémoire de forme.</p>
+
+    <p>Que ce soit au sommet d’une falaise face à l’océan, au cœur des jardins d’un château séculaire dans le Val de Loire ou au milieu des vertes collines du Pays Basque et du Béarn, nos toiles créent un abri de lumière. Elles filtrent les rayons du soleil en journée pour diffuser une clarté douce et chaleureuse, puis se transforment à la nuit tombée en un temple intime illuminé de guirlandes guinguettes et d'éclairages architecturaux indirects.</p>
+  </div>
+
+  <div class="concept-side-box reveal">
+    <h3 class="side-box-title">L'Équilibre Idéal</h3>
+    <p class="side-box-text">Nous croyons que le grand professionnalisme n'exclut pas la sensibilité. Notre rôle est de vous offrir la rigueur d'un grand constructeur national et l'âme d'une structure profondément humaine.</p>
+    <ul class="bullet-list">
+      <li>Conformité stricte aux normes CTS</li>
+      <li>Toiles 100% imperméables (M2 anti-feu)</li>
+      <li>Ancrages adaptés à chaque type de sol</li>
+      <li>Conseil architectural personnalisé</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== L'ÉQUIPE ===== -->
+<section id="team-section">
+  <div style="max-width:1300px; margin:0 auto; text-align:center;">
+    <p class="section-eyebrow" style="color:var(--nomade-gold)">Notre Équipe</p>
+    <h2 class="section-title" style="color:var(--nomade-creme)">L'exigence au service de <em>vos émotions</em></h2>
+  </div>
+
+  <div class="team-grid">
+    <!-- Quentin -->
+    <div class="team-card reveal">
+      <div class="team-avatar"><span>Q</span></div>
+      <h3 class="team-name">Quentin</h3>
+      <p class="team-role">PDG — Pau / Sud-Ouest</p>
+      <p class="team-desc">Ancien charpentier formé chez les Compagnons du Devoir, puis diplômé architecte. Il assure la rigueur structurelle et l'excellence technique sur le terrain.</p>
+    </div>
+    <!-- Marie -->
+    <div class="team-card reveal">
+      <div class="team-avatar"><span>M</span></div>
+      <h3 class="team-name">Marie</h3>
+      <p class="team-role">DG — Pau / Sud-Ouest</p>
+      <p class="team-desc">Directrice artistique et designer. Elle veille à l'harmonie visuelle, au design des aménagements et à l'identité haut de gamme de la marque.</p>
+    </div>
+    <!-- François -->
+    <div class="team-card reveal">
+      <div class="team-avatar"><span>F</span></div>
+      <h3 class="team-name">François</h3>
+      <p class="team-role">Co-gérant — Orléans / Centre</p>
+      <p class="team-desc">Responsable du développement et du suivi logistique sur la zone d'intervention Centre et Île-de-France depuis son arrivée en 2024.</p>
+    </div>
+    <!-- Emmanuel -->
+    <div class="team-card reveal">
+      <div class="team-avatar"><span>E</span></div>
+      <h3 class="team-name">Emmanuel</h3>
+      <p class="team-role">Co-gérant — Orléans / Centre</p>
+      <p class="team-desc">Directeur technique de l'agence Centre. Expert en coordination de chantier, d'implantation sécurisée et de conformité réglementaire.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FRANCHISE ===== -->
+<section id="franchise-section">
+  <div class="franchise-inner">
+    <div class="franchise-visual reveal">
+      <svg viewBox="0 0 120 100" width="70%" height="70%" fill="none" stroke="#c5a880" stroke-width="0.8">
+        <rect x="15" y="15" width="90" height="70" stroke-dasharray="1 1"/>
+        <path d="M15 85 L60 35 L105 85 Z" stroke-width="1.2"/>
+        <circle cx="60" cy="35" r="3" fill="#c5a880"/>
+      </svg>
+    </div>
+    <div class="reveal">
+      <p class="section-eyebrow">Rejoindre le Réseau</p>
+      <h2 class="section-title">Devenez franchisé <em>La Toile Nomade</em></h2>
+      <p class="section-body">Vous partagez notre passion pour l'excellence technique, la poésie des paysages et le design événementiel haut de gamme ? Notre réseau de franchises recrute des partenaires rigoureux pour implanter l'Élégance Nomade sur de nouveaux territoires prioritaires (notamment la façade Ouest et le Sud-Est).</p>
+      <p class="section-body" style="margin-top:1rem">Nous mettons à votre disposition notre savoir-faire unique, des manuels d'implantation rigoureux, un parc de structures d'exception homologuées CTS, ainsi qu'un accompagnement opérationnel et commercial de premier ordre pour assurer le succès de votre agence.</p>
+      <a href="contact.html#franchise" class="btn-primary" style="display:inline-block; margin-top:2rem;">Déposer une candidature</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col-brand">
+      <a class="footer-logo" href="index.html">La Toile <span>Nomade</span></a>
+      <p>Créateurs de structures de réception haut de gamme. L'élégance de l'architecture éphémère au service de vos plus belles émotions partout en France.</p>
+    </div>
+    <div>
+      <h4 class="footer-title">Notre univers</h4>
+      <ul class="footer-links-list">
+        <li><a href="concept.html">Notre Concept</a></li>
+        <li><a href="prestations.html">Nos Solutions</a></li>
+        <li><a href="prestations.html#planchers">Planchers & Éclairage</a></li>
+        <li><a href="reseau.html">Le Réseau National</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-title">Inspirations</h4>
+      <ul class="footer-links-list">
+        <li><a href="prestations.html#stretch">Mariages Sous Tente</a></li>
+        <li><a href="reseau.html#journal">Le Journal Nomade</a></li>
+        <li><a href="reseau.html#franchise">Nous Rejoindre (Franchise)</a></li>
+        <li><a href="contact.html">Demande de Devis</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-title">Contact & Siège</h4>
+      <div class="footer-contact-info">
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Avenue des Pyrénées, 64000 Pau<br><span style="color:#6b6359">Siège Sud-Ouest & Centre</span></span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+          <span>+33 (0)5 59 XX XX XX</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>contact@latoilenomade.com</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 La Toile Nomade — Architectures Éphémères Nationales. Tous droits réservés.</p>
+    <div class="footer-legal-links">
+      <a href="#">Mentions légales</a>
+      <a href="#">Politique de confidentialité</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navigation scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile Menu toggle
+  const mobileBtn = document.getElementById('mobile-btn');
+  const navLinks = document.getElementById('nav-links');
+  mobileBtn.addEventListener('click', () => {
+    mobileBtn.classList.toggle('active');
+    navLinks.classList.toggle('active');
+  });
+
+  // Close mobile menu on click
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileBtn.classList.remove('active');
+      navLinks.classList.remove('active');
+    });
+  });
+
+  // Scroll reveal with IntersectionObserver
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
