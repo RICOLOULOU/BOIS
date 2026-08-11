@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Notre Réseau National & Conformité — La Toile Nomade</title>
+<title>Notre Réseau, Franchise & Journal — La Toile Nomade</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -45,26 +45,33 @@
   }
   .nav-logo {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem; font-weight: 600; letter-spacing: 0.08em;
+    font-size: 1.8rem; font-weight: 600; letter-spacing: 0.1em;
     color: var(--nomade-creme); text-decoration: none;
     text-transform: uppercase;
   }
   .nav-logo span { color: var(--nomade-gold); font-weight: 300; }
-  .nav-links { display: flex; gap: 2.2rem; list-style: none; align-items: center; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
   .nav-links a {
-    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
     color: var(--nomade-gold-pale); text-decoration: none;
     transition: color 0.25s;
     font-weight: 400;
   }
   .nav-links a:hover, .nav-links .active { color: var(--nomade-gold); }
+
+  .nav-lang {
+    font-size: 0.72rem; letter-spacing: 0.15em; color: var(--nomade-gold-pale);
+    text-decoration: none; padding: 0 0.5rem;
+  }
+  .nav-lang:hover { color: var(--nomade-gold); }
+
   .nav-cta {
     font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
-    padding: 0.55rem 1.4rem;
+    padding: 0.6rem 1.4rem;
     border: 1px solid var(--nomade-gold);
     color: var(--nomade-gold) !important;
-    border-radius: 0;
     transition: background 0.25s, color 0.25s !important;
+    font-weight: 500;
   }
   .nav-cta:hover { background: var(--nomade-gold) !important; color: var(--nomade-dark) !important; }
 
@@ -108,12 +115,10 @@
   }
   .hero-title em { font-style: italic; color: var(--nomade-gold-pale); font-weight: 300; }
 
-  /* ===== SECTION NETWORK ===== */
+  /* ===== SECTION: RÉSEAU ===== */
   #network-details {
     padding: 8rem 5vw;
     max-width: 1200px; margin: 0 auto;
-  }
-  .grid-2col {
     display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
     align-items: center;
   }
@@ -152,7 +157,26 @@
     font-size: 0.82rem; line-height: 1.6; color: var(--nomade-mid); font-weight: 300;
   }
 
-  /* ===== SECURITY & CONFORMITY ===== */
+  .map-container {
+    background: var(--nomade-dark);
+    padding: 4rem;
+    border: 1px solid rgba(197, 168, 128, 0.2);
+    display: flex; align-items: center; justify-content: center;
+    aspect-ratio: 1/1;
+  }
+  .map-container svg {
+    width: 100%; height: auto;
+  }
+  .map-pin {
+    animation: pulsePin 2.2s infinite;
+  }
+  @keyframes pulsePin {
+    0% { r: 4px; opacity: 1; }
+    50% { r: 9px; opacity: 0.4; }
+    100% { r: 4px; opacity: 1; }
+  }
+
+  /* ===== SECTION: SECURITY & CONFORMITY ===== */
   #security-standards {
     background: var(--nomade-dark); color: var(--nomade-creme);
     padding: 9rem 5vw;
@@ -176,24 +200,36 @@
     font-size: 0.85rem; line-height: 1.8; color: var(--nomade-gold-pale); font-weight: 300;
   }
 
-  /* ===== MAP GRAPHIC ===== */
-  .map-container {
-    background: var(--nomade-dark);
-    padding: 4rem;
-    border: 1px solid rgba(197, 168, 128, 0.2);
-    display: flex; align-items: center; justify-content: center;
-    aspect-ratio: 1/1;
+  /* ===== SECTION: LE JOURNAL NOMADE ===== */
+  #journal {
+    padding: 8rem 5vw; background: var(--nomade-creme);
   }
-  .map-container svg {
-    width: 100%; height: auto;
+  .journal-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1300px; margin: 4rem auto 0;
   }
-  .map-pin {
-    animation: pulsePin 2.2s infinite;
+  .journal-card {
+    background: var(--nomade-blanc);
+    border-top: 3px solid var(--nomade-terracotta);
+    padding: 2.5rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 380px;
   }
-  @keyframes pulsePin {
-    0% { r: 4px; opacity: 1; }
-    50% { r: 9px; opacity: 0.4; }
-    100% { r: 4px; opacity: 1; }
+  .journal-meta {
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--nomade-clair); margin-bottom: 1rem; font-weight: 500;
+  }
+  .journal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 400; color: var(--nomade-dark); margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+  .journal-excerpt {
+    font-size: 0.85rem; line-height: 1.7; color: var(--nomade-mid); font-weight: 300; margin-bottom: 1.8rem;
+  }
+  .journal-link {
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--nomade-terracotta); text-decoration: none; font-weight: 600;
   }
 
   /* ===== FOOTER ===== */
@@ -254,8 +290,9 @@
 
   /* ===== RESPONSIVE ===== */
   @media (max-width: 1024px) {
-    .grid-2col { grid-template-columns: 1fr; gap: 4rem; }
+    #network-details { grid-template-columns: 1fr; gap: 4rem; }
     .sec-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .journal-grid { grid-template-columns: 1fr 1fr; }
     .footer-inner { grid-template-columns: 1fr 1fr; gap: 3rem; }
   }
   @media (max-width: 768px) {
@@ -273,9 +310,9 @@
     .mobile-menu-btn.active span:nth-child(2) { opacity: 0; }
     .mobile-menu-btn.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-    .hubs-grid { grid-template-columns: 1fr; }
+    .journal-grid { grid-template-columns: 1fr; }
     .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
-    #network-details, #security-standards { padding: 5rem 5vw; }
+    #network-details, #security-standards, #journal { padding: 5rem 5vw; }
   }
 </style>
 </head>
@@ -295,6 +332,10 @@
     <li><a href="prestations.html">Structures</a></li>
     <li><a href="reseau.html" class="active">Notre Réseau</a></li>
     <li><a href="contact.html" class="nav-cta">Demande de devis</a></li>
+    <li>
+      <a href="#" class="nav-lang">FR</a>|
+      <a href="#" class="nav-lang">EN</a>
+    </li>
   </ul>
 </nav>
 
@@ -322,12 +363,12 @@
         <!-- Hub 1 -->
         <div class="hub-card">
           <h4 class="hub-name">Sud-Ouest (Siège Pau/Biarritz)</h4>
-          <p class="hub-desc">Siège historique et hub logistique couvrant tout le bassin Aquitain, le Pays Basque, les Landes et les Pyrénées.</p>
+          <p class="hub-desc">Siège historique et hub logistique de 900 m² de tentes et 500 m² de planchers couvrant tout le bassin Aquitain, le Pays Basque, les Landes et les Pyrénées.</p>
         </div>
         <!-- Hub 2 -->
         <div class="hub-card">
           <h4 class="hub-name">Centre & Val de Loire</h4>
-          <p class="hub-desc">Pôle d'excellence dédié aux réceptions de prestige en Touraine, Sologne, Val de Loire et départements du Centre.</p>
+          <p class="hub-desc">Pôle d'excellence de 600 m² de tentes et 300 m² de planchers dédié aux réceptions de prestige en Touraine, Sologne, Val de Loire et Île-de-France.</p>
         </div>
         <!-- Hub 3 -->
         <div class="hub-card">
@@ -400,6 +441,71 @@
   </div>
 </section>
 
+<!-- ===== LE JOURNAL NOMADE (13 ARTICLES) ===== -->
+<section id="journal">
+  <div style="max-width:1300px; margin:0 auto; text-align:center;">
+    <p class="section-eyebrow">Ressources & Inspirations</p>
+    <h2 class="section-title">Le Journal <em>Nomade</em></h2>
+  </div>
+
+  <div class="journal-grid">
+    <!-- Article 1 -->
+    <div class="journal-card reveal">
+      <div>
+        <p class="journal-meta">Inspirations · 18 Juillet 2026</p>
+        <h3 class="journal-title">Comment créer une ambiance unique avec peu de décoration ?</h3>
+        <p class="journal-excerpt">Nos conseils minimalistes et d'aménagement épuré pour mettre en valeur la voilure majestueuse de la toile stretch.</p>
+      </div>
+      <a href="#" class="journal-link">Lire l'article →</a>
+    </div>
+    <!-- Article 2 -->
+    <div class="journal-card reveal">
+      <div>
+        <p class="journal-meta">Conseils · 15 Juillet 2026</p>
+        <h3 class="journal-title">Organiser un séminaire en plein air : pourquoi opter pour la tente stretch ?</h3>
+        <p class="journal-excerpt">Une alternative moderne, flexible et haut de gamme aux salles de conférence traditionnelles.</p>
+      </div>
+      <a href="#" class="journal-link">Lire l'article →</a>
+    </div>
+    <!-- Article 3 -->
+    <div class="journal-card reveal">
+      <div>
+        <p class="journal-meta">Vie de la Toile · 10 Juillet 2026</p>
+        <h3 class="journal-title">Pourquoi choisir une tente stretch pour votre festival ou grand événement ?</h3>
+        <p class="journal-excerpt">Gérer de grandes surfaces couvertes avec esthétique, légèreté et conformité CTS totale.</p>
+      </div>
+      <a href="#" class="journal-link">Lire l'article →</a>
+    </div>
+    <!-- Article 4 -->
+    <div class="journal-card reveal">
+      <div>
+        <p class="journal-meta">Conseils · 05 Juillet 2026</p>
+        <h3 class="journal-title">Tente de réception ou salle de réception : que choisir ?</h3>
+        <p class="journal-excerpt">L'étude comparative des coûts, de la liberté d'agencement et de l'impact émotionnel.</p>
+      </div>
+      <a href="#" class="journal-link">Lire l'article →</a>
+    </div>
+    <!-- Article 5 -->
+    <div class="journal-card reveal">
+      <div>
+        <p class="journal-meta">Conseils · 30 Juin 2026</p>
+        <h3 class="journal-title">Tente stretch vs chapiteau traditionnel : le comparatif</h3>
+        <p class="journal-excerpt">Découvrez pourquoi l'élégance de la voilure berbère supplante désormais les chapiteaux blancs rigides.</p>
+      </div>
+      <a href="#" class="journal-link">Lire l'article →</a>
+    </div>
+    <!-- Article 6 -->
+    <div class="journal-card reveal">
+      <div>
+        <p class="journal-meta">Conseils · 25 Juin 2026</p>
+        <h3 class="journal-title">Comment choisir sa tente de réception pour un événement réussi ?</h3>
+        <p class="journal-excerpt">Un guide pratique basé sur la jauge, le climat, la nature du terrain et l'ambiance recherchée.</p>
+      </div>
+      <a href="#" class="journal-link">Lire l'article →</a>
+    </div>
+  </div>
+</section>
+
 <!-- ===== FOOTER ===== -->
 <footer>
   <div class="footer-inner">
@@ -411,8 +517,8 @@
       <h4 class="footer-title">Notre univers</h4>
       <ul class="footer-links-list">
         <li><a href="concept.html">Notre Concept</a></li>
-        <li><a href="prestations.html">Nos Structures</a></li>
-        <li><a href="prestations.html#amenagement">Planchers & Éclairage</a></li>
+        <li><a href="prestations.html">Nos Solutions</a></li>
+        <li><a href="prestations.html#planchers">Planchers & Éclairage</a></li>
         <li><a href="reseau.html">Le Réseau National</a></li>
       </ul>
     </div>
@@ -420,8 +526,8 @@
       <h4 class="footer-title">Inspirations</h4>
       <ul class="footer-links-list">
         <li><a href="prestations.html#stretch">Mariages Sous Tente</a></li>
-        <li><a href="prestations.html#silhouette">Réceptions Privées</a></li>
-        <li><a href="prestations.html#bambou">Événements d'Entreprise</a></li>
+        <li><a href="reseau.html#journal">Le Journal Nomade</a></li>
+        <li><a href="reseau.html#franchise">Nous Rejoindre (Franchise)</a></li>
         <li><a href="contact.html">Demande de Devis</a></li>
       </ul>
     </div>
@@ -430,7 +536,7 @@
       <div class="footer-contact-info">
         <div class="footer-contact-item">
           <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span>Avenue des Pyrénées, 64000 Pau<br><span style="color:#6b6359">Interventions France entière</span></span>
+          <span>Avenue des Pyrénées, 64000 Pau<br><span style="color:#6b6359">Siège Sud-Ouest & Centre</span></span>
         </div>
         <div class="footer-contact-item">
           <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>

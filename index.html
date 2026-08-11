@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>La Toile Nomade — Architectures Éphémères & Structures d'Exception</title>
+<title>La Toile Nomade — Architectures Éphémères d'Exception</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -45,26 +45,33 @@
   }
   .nav-logo {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem; font-weight: 600; letter-spacing: 0.08em;
+    font-size: 1.8rem; font-weight: 600; letter-spacing: 0.1em;
     color: var(--nomade-creme); text-decoration: none;
     text-transform: uppercase;
   }
   .nav-logo span { color: var(--nomade-gold); font-weight: 300; }
-  .nav-links { display: flex; gap: 2.2rem; list-style: none; align-items: center; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
   .nav-links a {
-    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
     color: var(--nomade-gold-pale); text-decoration: none;
     transition: color 0.25s;
     font-weight: 400;
   }
   .nav-links a:hover, .nav-links .active { color: var(--nomade-gold); }
+
+  .nav-lang {
+    font-size: 0.72rem; letter-spacing: 0.15em; color: var(--nomade-gold-pale);
+    text-decoration: none; padding: 0 0.5rem;
+  }
+  .nav-lang:hover { color: var(--nomade-gold); }
+
   .nav-cta {
     font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
-    padding: 0.55rem 1.4rem;
+    padding: 0.6rem 1.4rem;
     border: 1px solid var(--nomade-gold);
     color: var(--nomade-gold) !important;
-    border-radius: 0;
     transition: background 0.25s, color 0.25s !important;
+    font-weight: 500;
   }
   .nav-cta:hover { background: var(--nomade-gold) !important; color: var(--nomade-dark) !important; }
 
@@ -126,23 +133,6 @@
     margin-bottom: 3rem;
   }
   .hero-btns { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-  .btn-primary {
-    display: inline-block; padding: 1rem 2.5rem;
-    background: var(--nomade-gold); color: var(--nomade-dark);
-    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
-    text-decoration: none; font-weight: 500;
-    transition: background 0.25s, transform 0.2s, color 0.25s;
-    border: none; cursor: pointer;
-  }
-  .btn-primary:hover { background: var(--nomade-gold-pale); transform: translateY(-2px); }
-  .btn-secondary {
-    display: inline-block; padding: 1rem 2.5rem;
-    border: 1px solid rgba(247,243,235,0.4); color: var(--nomade-creme);
-    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
-    text-decoration: none; font-weight: 400;
-    transition: border-color 0.25s, color 0.25s, background 0.25s;
-  }
-  .btn-secondary:hover { border-color: var(--nomade-gold); color: var(--nomade-gold); background: rgba(255,255,255,0.03); }
 
   .hero-scroll {
     position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
@@ -155,55 +145,26 @@
     animation: grow 2s infinite;
   }
 
-  /* ===== BANDE SIGNATURE ===== */
-  .signature-band {
+  /* ===== SECTION 3: ENGAGEMENTS ===== */
+  .commitments-band {
     background: var(--nomade-dark);
     padding: 1.8rem 5vw;
     display: flex; align-items: center; justify-content: center; gap: 3.5rem;
     flex-wrap: wrap;
     border-bottom: 1px solid rgba(197, 168, 128, 0.15);
   }
-  .sig-item {
+  .com-item {
     display: flex; align-items: center; gap: 0.8rem;
-    color: var(--nomade-gold-pale); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--nomade-gold-pale); font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
   }
-  .sig-item svg { width: 22px; height: 22px; fill: none; stroke: var(--nomade-gold); stroke-width: 1.5; }
+  .com-item svg { width: 20px; height: 20px; fill: none; stroke: var(--nomade-gold); stroke-width: 1.5; }
 
-  /* ===== INTRODUCTION CONCEPT ===== */
-  #intro-concept {
-    padding: 9rem 5vw;
-    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 6rem; align-items: center;
+  /* ===== SECTION 4 & 5: PHILOSOPHIE & VIDÉO ===== */
+  #philosophy-section {
+    padding: 8rem 5vw;
     max-width: 1300px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
   }
-  .intro-img-wrap {
-    position: relative;
-  }
-  .intro-img-wrap::before {
-    content: '';
-    position: absolute; top: -1.5rem; left: -1.5rem;
-    width: 60%; height: 60%; border: 1px solid var(--nomade-gold);
-    pointer-events: none;
-  }
-  .intro-vector-box {
-    width: 100%; aspect-ratio: 4/3;
-    background: linear-gradient(135deg, #1b1f24 0%, #3d342c 100%);
-    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
-    display: flex; align-items: center; justify-content: center;
-    position: relative; overflow: hidden;
-  }
-  .intro-accent {
-    position: absolute; bottom: -2rem; right: -2rem;
-    background: var(--nomade-dark); padding: 1.5rem 2rem;
-    border-left: 3px solid var(--nomade-gold);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-    z-index: 2;
-  }
-  .intro-accent strong {
-    display: block; font-family: 'Cormorant Garamond', serif;
-    font-size: 2.2rem; font-weight: 400; color: var(--nomade-gold); line-height: 1;
-  }
-  .intro-accent span { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--nomade-gold-pale); }
-
   .section-eyebrow {
     font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
     color: var(--nomade-terracotta); margin-bottom: 1rem; font-weight: 500;
@@ -218,165 +179,194 @@
   }
   .section-title em { font-style: italic; color: var(--nomade-clair); font-weight: 300; }
   .section-body { font-size: 0.95rem; line-height: 1.9; color: var(--nomade-mid); font-weight: 300; }
-  .section-body + .section-body { margin-top: 1rem; }
   .divider { width: 48px; height: 2px; background: var(--nomade-gold); margin: 2rem 0; }
 
-  /* ===== STRUCTURES PREVIEW ===== */
-  #structures-preview { padding: 7rem 5vw; background: #f5eedf; }
-  .section-header { text-align: center; margin-bottom: 5rem; }
-  .section-header .section-eyebrow { justify-content: center; }
-  .section-header .section-eyebrow::before { display: none; }
-  .section-header .section-title { color: var(--nomade-dark); }
-
-  .structures-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    max-width: 1300px; margin: 0 auto;
-  }
-  .structure-card {
-    position: relative; overflow: hidden;
-    background: var(--nomade-dark);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-    aspect-ratio: 4/5;
-  }
-  .structure-img-wrap {
-    width: 100%; height: 100%;
-    overflow: hidden;
-    background: linear-gradient(135deg, #1b1f24 0%, #2a2d34 100%);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .structure-vector-visual {
-    width: 70%; height: auto;
-    opacity: 0.4;
-    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s;
-  }
-  .structure-overlay {
-    position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(27,31,36,0.95) 0%, rgba(27,31,36,0.2) 60%, transparent 100%);
-    transition: background 0.4s;
-  }
-  .structure-card:hover .structure-vector-visual { transform: scale(1.08); opacity: 0.6; }
-  .structure-info {
-    position: absolute; bottom: 0; left: 0; right: 0;
-    padding: 2.2rem 2rem;
-    transition: transform 0.4s;
-    z-index: 2;
-  }
-  .structure-cat {
-    font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase;
-    color: var(--nomade-gold); margin-bottom: 0.6rem;
-  }
-  .structure-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.6rem; font-weight: 300; color: var(--nomade-creme); line-height: 1.25;
-    margin-bottom: 0.8rem;
-  }
-  .structure-desc {
-    font-size: 0.82rem; line-height: 1.6; color: var(--nomade-gold-pale);
-    font-weight: 300; opacity: 0; max-height: 0; overflow: hidden;
-    transition: opacity 0.4s, max-height 0.4s, margin-top 0.4s;
-  }
-  .structure-card:hover .structure-desc {
-    opacity: 1; max-height: 100px; margin-top: 0.5rem;
-  }
-  .structure-link {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--nomade-gold); text-decoration: none; margin-top: 1.2rem;
-    font-weight: 500;
-  }
-  .structure-link svg { width: 14px; height: 14px; fill: none; stroke: var(--nomade-gold); stroke-width: 2; transition: transform 0.3s; }
-  .structure-link:hover svg { transform: translateX(4px); }
-
-  /* ===== EXPERTISE PARALLAX ===== */
-  #expertise-quote {
-    position: relative; padding: 10rem 5vw;
+  .video-container {
+    width: 100%; aspect-ratio: 16/9;
     background: linear-gradient(135deg, #1b1f24 0%, #3d342c 100%);
-    text-align: center;
-    color: var(--nomade-creme);
-  }
-  .quote-inner { max-width: 900px; margin: 0 auto; }
-  .quote-icon {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 6rem; line-height: 1; color: var(--nomade-gold); opacity: 0.3;
-    margin-bottom: -2rem; display: block;
-  }
-  .quote-text {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 300; line-height: 1.4;
-    color: var(--nomade-creme); margin-bottom: 2.5rem;
-  }
-  .quote-author {
-    font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase;
-    color: var(--nomade-gold); font-weight: 500;
-  }
-  .quote-author span {
-    display: block; font-size: 0.7rem; font-weight: 300; letter-spacing: 0.15em;
-    color: var(--nomade-gold-pale); margin-top: 0.4rem; text-transform: none;
-  }
-
-  /* ===== NATIONAL NETWORK SECTION ===== */
-  #network-home {
-    padding: 8.5rem 5vw;
-    display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem;
-    max-width: 1300px; margin: 0 auto; align-items: center;
-  }
-  .network-map-visual {
-    position: relative;
-    background: var(--nomade-dark);
-    padding: 3rem;
-    border: 1px solid rgba(197, 168, 128, 0.2);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
     display: flex; align-items: center; justify-content: center;
-    aspect-ratio: 1.1/1;
+    position: relative; overflow: hidden;
+    border: 1px solid rgba(197, 168, 128, 0.2);
   }
-  .network-map-visual svg {
-    width: 100%; height: auto;
-    opacity: 0.8;
+  .video-play-btn {
+    width: 70px; height: 70px; border-radius: 50%;
+    border: 1px solid var(--nomade-gold);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; background: rgba(27, 31, 36, 0.6);
+    transition: transform 0.3s, background 0.3s;
   }
-  .map-pin {
-    animation: pulsePin 2s infinite;
-  }
-  @keyframes pulsePin {
-    0% { r: 4px; opacity: 1; }
-    50% { r: 8px; opacity: 0.4; }
-    100% { r: 4px; opacity: 1; }
-  }
+  .video-play-btn:hover { transform: scale(1.08); background: rgba(27, 31, 36, 0.9); }
+  .video-play-btn svg { width: 24px; height: 24px; fill: var(--nomade-gold); }
 
-  /* ===== TESTIMONIALS ===== */
-  #testimonials { padding: 8rem 5vw; background: var(--nomade-creme); }
-  .testi-inner { max-width: 1100px; margin: 0 auto; }
-  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3.5rem; }
-  .testi-card {
-    background: var(--nomade-blanc); padding: 2.8rem 2.5rem;
+  /* ===== SECTION 6: CHOIX DU PARCOURS ===== */
+  #pathways-section {
+    padding: 6rem 5vw; background: #f5eedf;
+  }
+  .pathways-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .path-card {
+    background: var(--nomade-blanc);
+    padding: 4rem 3.5rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
     border-top: 3px solid var(--nomade-gold);
-    box-shadow: 0 10px 35px rgba(27,31,36,0.04);
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: transform 0.3s;
+  }
+  .path-card:hover { transform: translateY(-5px); }
+  .path-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300; color: var(--nomade-dark); margin-bottom: 1.5rem;
+  }
+  .path-desc {
+    font-size: 0.92rem; line-height: 1.8; color: var(--nomade-mid); font-weight: 300; margin-bottom: 2.5rem;
+  }
+  .path-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--nomade-terracotta); text-decoration: none; font-weight: 600;
+  }
+  .path-link svg { width: 14px; height: 14px; fill: none; stroke: var(--nomade-terracotta); stroke-width: 2.5; transition: transform 0.3s; }
+  .path-link:hover svg { transform: translateX(4px); }
+
+  /* ===== SECTION 7: SOLUTIONS ===== */
+  #solutions-section { padding: 8rem 5vw; max-width: 1300px; margin: 0 auto; }
+  .solutions-grid {
+    display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 3rem; margin-top: 4rem;
+  }
+  .solutions-left-col { display: flex; flex-direction: column; gap: 2rem; }
+  .solutions-right-col { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+
+  .solution-main-card {
+    background: var(--nomade-dark);
+    color: var(--nomade-creme);
+    padding: 5rem 4rem;
+    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem;
+    align-items: center;
+    border: 1px solid rgba(197, 168, 128, 0.15);
+  }
+  .solution-sub-card {
+    background: var(--nomade-blanc);
+    border-left: 3px solid var(--nomade-gold);
+    padding: 2.5rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
     display: flex; flex-direction: column; justify-content: space-between;
   }
-  .testi-stars { color: var(--nomade-gold); font-size: 0.95rem; letter-spacing: 0.1em; margin-bottom: 1.2rem; }
-  .testi-text {
+  .sol-sub-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 400; color: var(--nomade-dark); margin-bottom: 0.6rem;
+  }
+  .sol-sub-desc {
+    font-size: 0.82rem; line-height: 1.6; color: var(--nomade-mid); font-weight: 300; margin-bottom: 1.5rem;
+  }
+
+  /* ===== SECTION 8: RÉALISATIONS ===== */
+  #realisations-preview { padding: 7rem 5vw; background: #ebdcc9; }
+  .realisations-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    max-width: 1300px; margin: 0 auto;
+  }
+  .realisation-card {
+    background: var(--nomade-dark);
+    aspect-ratio: 4/3; overflow: hidden;
+    position: relative; display: flex; align-items: center; justify-content: center;
+  }
+  .real-vector-visual {
+    width: 70%; height: auto; opacity: 0.35;
+    transition: transform 0.8s, opacity 0.4s;
+  }
+  .realisation-card:hover .real-vector-visual { transform: scale(1.06); opacity: 0.55; }
+  .realisation-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(27,31,36,0.9) 0%, transparent 60%);
+    display: flex; align-items: flex-end; padding: 2rem;
+  }
+  .real-title-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; color: var(--nomade-creme); font-weight: 400;
+  }
+
+  /* ===== SECTION 9: HISTOIRE ===== */
+  #history-preview {
+    padding: 8rem 5vw; max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .history-vector-box {
+    width: 100%; aspect-ratio: 1.1/1;
+    background: linear-gradient(135deg, #1b1f24 0%, #3d342c 100%);
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(197, 168, 128, 0.2);
+  }
+
+  /* ===== SECTION 10: CHIFFRES CLÉS ===== */
+  #numbers-section {
+    background: var(--nomade-dark); color: var(--nomade-creme);
+    padding: 6rem 5vw;
+  }
+  .numbers-grid {
+    display: flex; justify-content: space-around; gap: 3rem; flex-wrap: wrap;
+    max-width: 1200px; margin: 0 auto; text-align: center;
+  }
+  .num-card { display: flex; flex-direction: column; gap: 0.5rem; }
+  .num-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 400; color: var(--nomade-gold);
+    line-height: 1;
+  }
+  .num-label {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--nomade-gold-pale); font-weight: 500;
+  }
+
+  /* ===== SECTION 11: RÉSEAU ===== */
+  #network-section {
+    padding: 8.5rem 5vw; background: var(--nomade-creme);
+  }
+
+  /* ===== SECTION 12: AVIS ===== */
+  #reviews-section { padding: 8rem 5vw; background: var(--nomade-blanc); }
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+    max-width: 1200px; margin: 4rem auto 0;
+  }
+  .review-card {
+    background: var(--nomade-creme); padding: 2.8rem 2.5rem;
+    border-top: 3px solid var(--nomade-gold);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .rev-stars { color: var(--nomade-gold); font-size: 0.95rem; letter-spacing: 0.1em; margin-bottom: 1.2rem; }
+  .rev-text {
     font-family: 'Cormorant Garamond', serif;
     font-size: 1.15rem; font-style: italic; line-height: 1.7; color: var(--nomade-mid);
     margin-bottom: 1.8rem;
   }
-  .testi-author { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--nomade-clair); font-weight: 500; }
-  .testi-author span { display: block; font-size: 0.65rem; color: #a29587; font-weight: 300; margin-top: 0.2rem; }
+  .rev-author { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--nomade-clair); font-weight: 500; }
+  .rev-author span { display: block; font-size: 0.65rem; color: #a29587; font-weight: 300; margin-top: 0.2rem; }
 
-  /* ===== CTA HOME ===== */
-  #cta-home {
-    background: var(--nomade-dark);
-    padding: 7rem 5vw;
-    text-align: center;
+  /* ===== SECTION 13: PARTENAIRES DEFILANT ===== */
+  #partners-section {
+    background: var(--nomade-dark); padding: 3rem 5vw;
+    border-bottom: 1px solid rgba(197, 168, 128, 0.15);
+    overflow: hidden;
+  }
+  .partners-wrapper {
+    display: flex; align-items: center; justify-content: space-around;
+    gap: 4rem; flex-wrap: wrap; max-width: 1200px; margin: 0 auto;
+    opacity: 0.6;
+  }
+  .partner-logo-item {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--nomade-gold-pale);
+    letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500;
+  }
+
+  /* ===== SECTION 14: CONVERSION CTA ===== */
+  #final-cta {
+    background: var(--nomade-dark); padding: 8rem 5vw; text-align: center;
     position: relative; overflow: hidden;
   }
-  .cta-bg {
-    position: absolute; inset: 0; opacity: 0.1;
-    background: linear-gradient(135deg, #1b1f24 0%, #3d342c 100%);
-    pointer-events: none;
-  }
   .cta-content { position: relative; z-index: 2; max-width: 750px; margin: 0 auto; }
-  .cta-content .section-eyebrow { justify-content: center; margin-bottom: 1.5rem; }
-  .cta-content .section-eyebrow::before { display: none; }
   .cta-title {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 300; color: var(--nomade-creme);
@@ -453,8 +443,8 @@
 
   /* ===== RESPONSIVE ===== */
   @media (max-width: 1024px) {
-    #intro-concept, #network-home { grid-template-columns: 1fr; gap: 4rem; }
-    .structures-grid { grid-template-columns: 1fr 1fr; }
+    #philosophy-section, #history-preview, #network-home { grid-template-columns: 1fr; gap: 4rem; }
+    .solutions-grid { grid-template-columns: 1fr; }
     .footer-inner { grid-template-columns: 1fr 1fr; gap: 3rem; }
   }
   @media (max-width: 768px) {
@@ -472,11 +462,11 @@
     .mobile-menu-btn.active span:nth-child(2) { opacity: 0; }
     .mobile-menu-btn.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-    .structures-grid { grid-template-columns: 1fr; }
-    .testi-grid { grid-template-columns: 1fr; }
+    .pathways-grid { grid-template-columns: 1fr; }
+    .realisations-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
     .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
-    .signature-band { gap: 1.5rem; }
-    #intro-concept, #structures-preview, #network-home, #testimonials { padding: 5rem 5vw; }
+    #philosophy-section, #pathways-section, #solutions-section, #realisations-preview, #history-preview, #reviews-section, #network-section { padding: 5rem 5vw; }
   }
 </style>
 </head>
@@ -496,6 +486,10 @@
     <li><a href="prestations.html">Structures</a></li>
     <li><a href="reseau.html">Notre Réseau</a></li>
     <li><a href="contact.html" class="nav-cta">Demande de devis</a></li>
+    <li>
+      <a href="#" class="nav-lang">FR</a>|
+      <a href="#" class="nav-lang">EN</a>
+    </li>
   </ul>
 </nav>
 
@@ -504,7 +498,6 @@
   <div class="hero-bg"></div>
   <div class="hero-grain"></div>
 
-  <!-- Architectural line art overlay instead of photo -->
   <svg class="hero-vector-visual" viewBox="0 0 100 100" fill="none" stroke="#c5a880" stroke-width="0.3" stroke-dasharray="1 1">
     <path d="M10 80 Q30 40 50 30 T90 80"/>
     <path d="M30 80 Q50 35 70 30 T90 80" stroke-width="0.2"/>
@@ -545,24 +538,11 @@
   </div>
 </div>
 
-<!-- ===== INTRODUCTION CONCEPT ===== -->
-<section id="intro-concept">
-  <div class="intro-img-wrap reveal">
-    <div class="intro-vector-box">
-      <svg viewBox="0 0 120 100" width="80%" height="80%" fill="none" stroke="#c5a880" stroke-width="0.8">
-        <path d="M10 80 Q35 40 60 30 T110 80" stroke-width="1.2"/>
-        <line x1="60" y1="30" x2="60" y2="80"/>
-        <line x1="35" y1="52" x2="35" y2="80"/>
-        <line x1="85" y1="52" x2="85" y2="80"/>
-        <path d="M10 80 L110 80" stroke-dasharray="2 2"/>
-        <!-- Ropes representation -->
-        <line x1="10" y1="80" x2="5" y2="85"/>
-        <line x1="110" y1="80" x2="115" y2="85"/>
-      </svg>
-    </div>
-    <div class="intro-accent">
-      <strong>Premium</strong>
-      <span>L'Exigence Technique</span>
+<!-- ===== PHILOSOPHIE ===== -->
+<section id="philosophy-section">
+  <div class="video-container reveal">
+    <div class="video-play-btn">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
     </div>
   </div>
   <div class="reveal">
@@ -575,18 +555,48 @@
   </div>
 </section>
 
-<!-- ===== STRUCTURES PREVIEW ===== -->
-<section id="structures-preview">
-  <div class="section-header reveal">
-    <p class="section-eyebrow">Catalogue</p>
-    <h2 class="section-title">Nos <em>Structures d'Exception</em></h2>
+<!-- ===== CHOIX DU PARCOURS ===== -->
+<section id="pathways-section">
+  <div style="max-width:1200px; margin:0 auto; text-align:center; margin-bottom:4rem;">
+    <p class="section-eyebrow">Vos Besoins</p>
+    <h2 class="section-title">Deux parcours, <em>une même exigence</em></h2>
   </div>
-  <div class="structures-grid">
+  <div class="pathways-grid">
+    <!-- Path 1 -->
+    <div class="path-card reveal">
+      <div>
+        <h3 class="path-title">Mariages & Réceptions Privées</h3>
+        <p class="path-desc">Sublimez le plus beau jour de votre vie au sein d'un écrin chaleureux, raffiné et ouvert sur l'extérieur. Nos toiles et tipis complémentaires s'adaptent à toutes vos exigences privées.</p>
+      </div>
+      <a href="concept.html#particuliers" class="path-link">Découvrir l'offre <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <!-- Path 2 -->
+    <div class="path-card reveal">
+      <div>
+        <h3 class="path-title">Événements Professionnels & Publics</h3>
+        <p class="path-desc">Séminaires, lancements de marques, festivals ou cocktails corporate. Donnez une dimension haut de gamme et sécurisée (normes CTS) à votre communication d'entreprise.</p>
+      </div>
+      <a href="concept.html#professionnels" class="path-link">Découvrir l'offre <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
 
-    <!-- Tente Stretch -->
-    <div class="structure-card reveal">
-      <div class="structure-img-wrap">
-        <svg class="structure-vector-visual" viewBox="0 0 100 100" fill="none" stroke="#c5a880" stroke-width="0.8">
+<!-- ===== SOLUTIONS ===== -->
+<section id="solutions-section">
+  <div style="text-align:center; margin-bottom:4rem;">
+    <p class="section-eyebrow">Nos Solutions</p>
+    <h2 class="section-title">Des aménagements <em>sur-mesure</em></h2>
+  </div>
+  <div class="solutions-grid">
+    <div class="solutions-left-col reveal">
+      <div class="solution-main-card">
+        <div>
+          <p class="section-eyebrow" style="color:var(--nomade-gold)">L'Offre Centrale</p>
+          <h3 class="path-title" style="color:var(--nomade-blanc)">Tentes Stretch</h3>
+          <p class="path-desc" style="color:var(--nomade-gold-pale)">Toiles d'exception de 80 à 320 m² unitaires, connectables à l'infini pour créer des espaces couverts majestueux jusqu'à 1 200 m².</p>
+          <a href="prestations.html#stretch" class="path-link" style="color:var(--nomade-gold)">Fiche Technique <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="var(--nomade-gold)" stroke-width="2.5"/></svg></a>
+        </div>
+        <svg viewBox="0 0 100 100" fill="none" stroke="#c5a880" stroke-width="0.8">
           <path d="M10 75 Q30 45 50 35 T90 75" stroke-width="1.2"/>
           <line x1="50" y1="35" x2="50" y2="75"/>
           <line x1="30" y1="55" x2="30" y2="75"/>
@@ -594,154 +604,182 @@
           <path d="M5 75 L95 75" stroke-dasharray="2 2"/>
         </svg>
       </div>
-      <div class="structure-overlay"></div>
-      <div class="structure-info">
-        <p class="structure-cat">La Tente Stretch</p>
-        <h3 class="structure-title">La Toile Nomade Iconique</h3>
-        <p class="structure-desc">Une toile extensible sablée, hautement technologique, qui s'adapte à tous les reliefs et épouse l'horizon marin ou les vieilles pierres d'un château.</p>
-        <a href="prestations.html#stretch" class="structure-link">Découvrir <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
     </div>
-
-    <!-- Tente Silhouette -->
-    <div class="structure-card reveal">
-      <div class="structure-img-wrap">
-        <svg class="structure-vector-visual" viewBox="0 0 100 100" fill="none" stroke="#c5a880" stroke-width="0.8">
-          <path d="M15 75 C 15 75, 30 25, 45 25 C 60 25, 70 35, 85 75 Z" stroke-width="1.2"/>
-          <path d="M45 25 L45 75"/>
-          <circle cx="45" cy="22" r="1.5" fill="#c5a880"/>
-          <line x1="10" y1="75" x2="90" y2="75"/>
-        </svg>
+    <div class="solutions-right-col reveal">
+      <!-- Tipi -->
+      <div class="solution-sub-card">
+        <div>
+          <h4 class="sol-sub-title">Tipis Nomades (5m)</h4>
+          <p class="sol-sub-desc">Proposés en complément de nos tentes stretch pour un espace enfant, hébergement atypique ou suite nuptiale.</p>
+        </div>
+        <a href="prestations.html#tipis" class="path-link">En savoir plus <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
-      <div class="structure-overlay"></div>
-      <div class="structure-info">
-        <p class="structure-cat">La Tente Silhouette</p>
-        <h3 class="structure-title">Élégance Sailcloth</h3>
-        <p class="structure-desc">Des courbes voluptueuses, une membrane translucide qui diffuse une lumière douce le jour et scintille de mille feux la nuit, portée par des mâts d'épicéa vernis.</p>
-        <a href="prestations.html#silhouette" class="structure-link">Découvrir <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <!-- Plancher -->
+      <div class="solution-sub-card">
+        <div>
+          <h4 class="sol-sub-title">Planchers ATS Vernis</h4>
+          <p class="sol-sub-desc">Modules robustes de 5x0.50m double nappe pour une stabilité parfaite et une élégance chaleureuse au sol.</p>
+        </div>
+        <a href="prestations.html#planchers" class="path-link">En savoir plus <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
-    </div>
-
-    <!-- Structure Bambou / Bois -->
-    <div class="structure-card reveal">
-      <div class="structure-img-wrap">
-        <svg class="structure-vector-visual" viewBox="0 0 100 100" fill="none" stroke="#c5a880" stroke-width="0.8">
-          <path d="M10 75 L50 25 L90 75 Z" stroke-width="1.2"/>
-          <line x1="10" y1="75" x2="50" y2="25"/>
-          <line x1="90" y1="75" x2="50" y2="25"/>
-          <line x1="50" y1="25" x2="50" y2="75"/>
-          <line x1="30" y1="50" x2="70" y2="50"/>
-          <line x1="20" y1="62" x2="80" y2="62"/>
-          <line x1="10" y1="75" x2="90" y2="75"/>
-        </svg>
-      </div>
-      <div class="structure-overlay"></div>
-      <div class="structure-info">
-        <p class="structure-cat">La Structure Bambou</p>
-        <h3 class="structure-title">Lignes Architecturales</h3>
-        <p class="structure-desc">Une alliance magistrale de cannes de bambou géant et de toile tendue, créant de véritables dômes géométriques pour des dîners et des espaces lounge raffinés.</p>
-        <a href="prestations.html#bambou" class="structure-link">Découvrir <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ===== EXPERTISE PARALLAX ===== -->
-<section id="expertise-quote">
-  <div class="quote-inner reveal">
-    <span class="quote-icon">“</span>
-    <p class="quote-text">Trouver l'équilibre parfait entre l'exigence technique d'un grand constructeur et la poésie sensible d'un artisan d'art.</p>
-    <div class="quote-author">
-      L'Engagement La Toile Nomade
-      <span>Une présence nationale avec le soin du moindre détail.</span>
     </div>
   </div>
 </section>
 
-<!-- ===== NATIONAL NETWORK SECTION ===== -->
-<section id="network-home">
-  <div class="reveal">
-    <p class="section-eyebrow">Rayonnement & Hubs Prioritaires</p>
-    <h2 class="section-title">La Toile Nomade <em>Sud-Ouest & Centre</em></h2>
-    <div class="divider"></div>
-    <p class="section-body">Pour répondre avec une efficacité maximale aux exigences des plus beaux événements, nous concentrons en priorité nos forces et notre logistique sur nos deux grands territoires d'excellence : **La Toile Nomade Sud-Ouest** et **La Toile Nomade Centre**.</p>
-    <p class="section-body" style="margin-top:1rem">À travers nos hubs logistiques d'implantation (Pau/Biarritz pour le Sud-Ouest, et Tours/Orléans pour le Centre, ainsi que nos relais d'Île-de-France et Rhône-Alpes), nous garantissons une proximité immédiate, une réactivité sans faille et des équipes de monteurs certifiés CTS qui maîtrisent l'art de l'ancrage sur tous les reliefs.</p>
-    <a href="reseau.html" class="btn-primary" style="display:inline-block;margin-top:2.5rem">Notre réseau & conformité</a>
+<!-- ===== RÉALISATIONS ===== -->
+<section id="realisations-preview">
+  <div style="text-align:center; margin-bottom:4rem;">
+    <p class="section-eyebrow">Inspirations</p>
+    <h2 class="section-title">Nos dernières <em>réalisations</em></h2>
   </div>
-  <div class="network-map-visual reveal">
-    <!-- Clean, abstract representation using SVG -->
-    <svg viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M160 30 L230 60 L280 130 L250 220 L180 280 L110 270 L60 210 L50 120 L90 60 Z" stroke="#c5a880" stroke-width="1" stroke-dasharray="4 4" />
+  <div class="realisations-grid">
+    <div class="realisation-card reveal">
+      <svg class="real-vector-visual" viewBox="0 0 100 100" fill="none" stroke="#c5a880" stroke-width="0.8">
+        <path d="M10 75 Q30 45 50 35 T90 75" stroke-width="1.2"/>
+        <line x1="50" y1="35" x2="50" y2="75"/>
+      </svg>
+      <div class="realisation-overlay">
+        <h4 class="real-title-text">Château de Ravignan, Landes</h4>
+      </div>
+    </div>
+    <div class="realisation-card reveal">
+      <svg class="real-vector-visual" viewBox="0 0 100 100" fill="none" stroke="#c5a880" stroke-width="0.8">
+        <path d="M15 75 C 15 75, 30 25, 45 25 C 60 25, 70 35, 85 75 Z" stroke-width="1.2"/>
+        <path d="M45 25 L45 75"/>
+      </svg>
+      <div class="realisation-overlay">
+        <h4 class="real-title-text">Domaine de la Touraine, Sologne</h4>
+      </div>
+    </div>
+    <div class="realisation-card reveal">
+      <svg class="real-vector-visual" viewBox="0 0 100 100" fill="none" stroke="#c5a880" stroke-width="0.8">
+        <path d="M10 75 L50 25 L90 75 Z" stroke-width="1.2"/>
+        <line x1="50" y1="25" x2="50" y2="75"/>
+      </svg>
+      <div class="realisation-overlay">
+        <h4 class="real-title-text">Biarritz Ocean View</h4>
+      </div>
+    </div>
+  </div>
+</section>
 
-      <!-- Connecting lines between nodes -->
-      <line x1="160" y1="90" x2="150" y2="150" stroke="rgba(197, 168, 128, 0.4)" stroke-width="1.5"/>
-      <line x1="150" y1="150" x2="95" y2="245" stroke="rgba(197, 168, 128, 0.4)" stroke-width="1.5"/>
-      <line x1="150" y1="150" x2="230" y2="180" stroke="rgba(197, 168, 128, 0.4)" stroke-width="1"/>
-
-      <!-- Paris node -->
-      <circle cx="160" cy="90" r="5" fill="#c5a880" />
-      <text x="170" y="94" fill="#fcf9f5" font-size="8" font-family="'Jost', sans-serif" letter-spacing="1">PARIS</text>
-
-      <!-- Centre node (Priority Hub) -->
-      <circle cx="150" cy="150" r="5" fill="#c5a880" />
-      <circle cx="150" cy="150" r="10" stroke="#c5a880" stroke-width="1" class="map-pin"/>
-      <text x="165" y="154" fill="#fcf9f5" font-size="8" font-family="'Jost', sans-serif" letter-spacing="1" font-weight="600">CENTRE Hub (Orléans/Tours)</text>
-
-      <!-- Pau / Biarritz node (Priority Siège) -->
-      <circle cx="95" cy="245" r="5" fill="#c5a880" />
-      <circle cx="95" cy="245" r="10" stroke="#c5a880" stroke-width="1" class="map-pin"/>
-      <text x="50" y="258" fill="#fcf9f5" font-size="8" font-family="'Jost', sans-serif" letter-spacing="1" font-weight="600">SUD-OUEST (Siège Pau/Biarritz)</text>
-
-      <!-- Lyon node -->
-      <circle cx="230" cy="180" r="4" fill="#c5a880" />
-      <text x="238" y="184" fill="#ebdcc9" font-size="7" font-family="'Jost', sans-serif" letter-spacing="1">RHÔNE-ALPES</text>
+<!-- ===== HISTOIRE ===== -->
+<section id="history-preview">
+  <div class="history-vector-box reveal">
+    <svg viewBox="0 0 120 100" width="60%" height="60%" fill="none" stroke="#c5a880" stroke-width="0.8">
+      <rect x="15" y="15" width="90" height="70" stroke-dasharray="1 1"/>
+      <path d="M15 85 Q30 50 60 50 T105 85" stroke-width="1.2"/>
     </svg>
   </div>
+  <div class="reveal">
+    <p class="section-eyebrow">La Maison</p>
+    <h2 class="section-title">Une histoire de passion, <em>de bois et de toile</em></h2>
+    <div class="divider"></div>
+    <p class="section-body">Née en 2020 de l'association de Quentin (PDG et charpentier) et Marie (DG et designer), La Toile Nomade conçoit des espaces éphémères d'exception. En combinant la force brute d'un grand constructeur et la minutie poétique de l'artisanat d'art, nous donnons vie à vos projets les plus audacieux.</p>
+    <a href="concept.html" class="btn-primary" style="display:inline-block;margin-top:2.5rem">Découvrir notre histoire</a>
+  </div>
 </section>
 
-<!-- ===== TESTIMONIALS ===== -->
-<section id="testimonials">
+<!-- ===== CHIFFRES CLÉS ===== -->
+<section id="numbers-section">
+  <div class="numbers-grid reveal">
+    <div class="num-card">
+      <span class="num-val">300</span>
+      <span class="num-label">Événements Réalisés</span>
+    </div>
+    <div class="num-card">
+      <span class="num-val">95</span>
+      <span class="num-label">Événements en 2025</span>
+    </div>
+    <div class="num-card">
+      <span class="num-val">1 500m²</span>
+      <span class="num-label">Parc de Tentes</span>
+    </div>
+    <div class="num-card">
+      <span class="num-val">2</span>
+      <span class="num-label">Agences Partenaires</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RÉSEAU PRIOCÉ ===== -->
+<section id="network-section">
+  <div id="network-home">
+    <div class="reveal">
+      <p class="section-eyebrow">Rayonnement National</p>
+      <h2 class="section-title">Une logistique d'excellence, <em>priorité Sud-Ouest & Centre</em></h2>
+      <div class="divider"></div>
+      <p class="section-body">Nous concentrons nos forces et nos équipes locales sur nos deux grands pôles logistiques prioritaires : Pau/Sud-Ouest (Grand Sud-Ouest, Landes, Pays Basque) et Orléans/Centre (Loiret, Loir-et-Cher, Île-de-France).</p>
+      <a href="reseau.html" class="btn-primary" style="display:inline-block;margin-top:2.5rem">Notre réseau & conformité</a>
+    </div>
+    <div class="network-map-visual reveal">
+      <svg viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M160 30 L230 60 L280 130 L250 220 L180 280 L110 270 L60 210 L50 120 L90 60 Z" stroke="#c5a880" stroke-width="1" stroke-dasharray="4 4" />
+        <line x1="160" y1="90" x2="150" y2="150" stroke="rgba(197, 168, 128, 0.4)" stroke-width="1.5"/>
+        <line x1="150" y1="150" x2="95" y2="245" stroke="rgba(197, 168, 128, 0.4)" stroke-width="1.5"/>
+        <circle cx="160" cy="90" r="5" fill="#c5a880" />
+        <circle cx="150" cy="150" r="5" fill="#c5a880" />
+        <circle cx="150" cy="150" r="10" stroke="#c5a880" stroke-width="1" class="map-pin"/>
+        <circle cx="95" cy="245" r="5" fill="#c5a880" />
+        <circle cx="95" cy="245" r="10" stroke="#c5a880" stroke-width="1" class="map-pin"/>
+        <text x="170" y="94" fill="#fcf9f5" font-size="8" font-family="'Jost', sans-serif" letter-spacing="1">PARIS</text>
+        <text x="165" y="154" fill="#fcf9f5" font-size="8" font-family="'Jost', sans-serif" letter-spacing="1">CENTRE</text>
+        <text x="50" y="258" fill="#fcf9f5" font-size="8" font-family="'Jost', sans-serif" letter-spacing="1">SUD-OUEST (Siège)</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AVIS ===== -->
+<section id="reviews-section">
   <div class="testi-inner">
-    <div class="section-header reveal">
-      <p class="section-eyebrow">Retours d'Expérience</p>
-      <h2 class="section-title">La Signature de <em>nos clients</em></h2>
+    <div style="text-align:center; margin-bottom:4rem;">
+      <p class="section-eyebrow">Preuves d'Excellence</p>
+      <h2 class="section-title">Ce que disent <em>nos clients</em></h2>
     </div>
-    <div class="testi-grid">
-      <!-- Testi 1 -->
-      <div class="testi-card reveal">
+    <div class="reviews-grid">
+      <div class="review-card reveal">
         <div>
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-text">« La tente Stretch installée par La Toile Nomade a transformé le parc de notre château en un temple architectural magique. Les mâts en eucalyptus brut et la perfection de la tension ont suscité l'admiration de tous nos convives. »</p>
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text">« La tente Stretch installée par La Toile Nomade a transformé le parc de notre château en un temple architectural magique. Une tension irréprochable et des mâts bruts magnifiques. »</p>
         </div>
-        <p class="testi-author">Ségolène & Jean-Marc d'A.<span>Mariage d'exception, Château de la Garde</span></p>
+        <p class="rev-author">Sophie & Marc d'A.<span>Mariage d'exception, Landes (64)</span></p>
       </div>
-      <!-- Testi 2 -->
-      <div class="testi-card reveal">
+      <div class="review-card reveal">
         <div>
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-text">« Un professionnalisme rare. Une équipe technique rigoureuse, à l'écoute des moindres détails topographiques et d'une ponctualité remarquable. Nous retravaillerons avec eux les yeux fermés. »</p>
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text">« Un professionnalisme et une rigueur technique rares. L'équipe a parfaitement géré l'implantation sur notre terrain vallonné. Nos invités ont été bluffés. »</p>
         </div>
-        <p class="testi-author">Agence L'Atelier Événementiel<span>Lancement de produit de luxe, Biarritz</span></p>
+        <p class="rev-author">Agence Event-In<span>Séminaire Corporate, Sologne (41)</span></p>
       </div>
-      <!-- Testi 3 -->
-      <div class="testi-card reveal">
+      <div class="review-card reveal">
         <div>
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-text">« Au-delà de la splendeur visuelle, la sécurité et la réactivité de La Toile Nomade face à un orage imprévu ont été rassurantes. Leurs structures sont techniquement irréprochables et magnifiques. »</p>
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text">« Du premier devis à la dépose finale, un service client d'exception. La Toile Nomade sait marier la poésie du design et la sécurité technique. »</p>
         </div>
-        <p class="testi-author">M. le Directeur Général de S.A.<span>Gala annuel, Paris</span></p>
+        <p class="rev-author">Pierre-Jean L.<span>Cocktail d'inauguration, Touraine (37)</span></p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ===== PARTENAIRES DEFILANT ===== -->
+<section id="partners-section">
+  <div class="partners-wrapper reveal">
+    <span class="partner-logo-item">Château de Ravignan</span>
+    <span class="partner-logo-item">Domaine de Sologne</span>
+    <span class="partner-logo-item">L'Atelier Event</span>
+    <span class="partner-logo-item">Bassin Aquitaine Event</span>
+    <span class="partner-logo-item">Touraine Traiteur</span>
   </div>
 </section>
 
 <!-- ===== CTA HOME ===== -->
-<section id="cta-home">
+<section id="final-cta">
   <div class="cta-bg"></div>
   <div class="cta-content reveal">
     <p class="section-eyebrow" style="color:var(--nomade-gold)">Étude personnalisée</p>
-    <h2 class="cta-title">Donnez une dimension architectural à votre réception</h2>
+    <h2 class="cta-title">Donnez une dimension architecturale à votre réception</h2>
     <p class="cta-desc">Chaque événement est un dialogue entre un lieu, une météo et un public. Nos experts configurent des structures d'implantation uniques adaptées à vos contraintes de terrain, à votre jauge et à l'esthétique globale de votre projet.</p>
     <div style="display:flex; justify-content:center; gap:1.5rem; flex-wrap:wrap;">
       <a href="contact.html" class="btn-primary">Demander une étude de faisabilité</a>
@@ -761,8 +799,8 @@
       <h4 class="footer-title">Notre univers</h4>
       <ul class="footer-links-list">
         <li><a href="concept.html">Notre Concept</a></li>
-        <li><a href="prestations.html">Nos Structures</a></li>
-        <li><a href="prestations.html#amenagement">Planchers & Éclairage</a></li>
+        <li><a href="prestations.html">Nos Solutions</a></li>
+        <li><a href="prestations.html#planchers">Planchers & Éclairage</a></li>
         <li><a href="reseau.html">Le Réseau National</a></li>
       </ul>
     </div>
@@ -770,8 +808,8 @@
       <h4 class="footer-title">Inspirations</h4>
       <ul class="footer-links-list">
         <li><a href="prestations.html#stretch">Mariages Sous Tente</a></li>
-        <li><a href="prestations.html#silhouette">Réceptions Privées</a></li>
-        <li><a href="prestations.html#bambou">Événements d'Entreprise</a></li>
+        <li><a href="reseau.html#journal">Le Journal Nomade</a></li>
+        <li><a href="reseau.html#franchise">Nous Rejoindre (Franchise)</a></li>
         <li><a href="contact.html">Demande de Devis</a></li>
       </ul>
     </div>
@@ -780,7 +818,7 @@
       <div class="footer-contact-info">
         <div class="footer-contact-item">
           <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span>Avenue des Pyrénées, 64000 Pau<br><span style="color:#6b6359">Interventions France entière</span></span>
+          <span>Avenue des Pyrénées, 64000 Pau<br><span style="color:#6b6359">Siège Sud-Ouest & Centre</span></span>
         </div>
         <div class="footer-contact-item">
           <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>

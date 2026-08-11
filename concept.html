@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Notre Concept — La Toile Nomade | L'Architecture Éphémère</title>
+<title>La Maison & Notre Concept — La Toile Nomade</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -45,30 +45,37 @@
   }
   .nav-logo {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem; font-weight: 600; letter-spacing: 0.08em;
+    font-size: 1.8rem; font-weight: 600; letter-spacing: 0.1em;
     color: var(--nomade-creme); text-decoration: none;
     text-transform: uppercase;
   }
   .nav-logo span { color: var(--nomade-gold); font-weight: 300; }
-  .nav-links { display: flex; gap: 2.2rem; list-style: none; align-items: center; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
   .nav-links a {
-    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
     color: var(--nomade-gold-pale); text-decoration: none;
     transition: color 0.25s;
     font-weight: 400;
   }
   .nav-links a:hover, .nav-links .active { color: var(--nomade-gold); }
+
+  .nav-lang {
+    font-size: 0.72rem; letter-spacing: 0.15em; color: var(--nomade-gold-pale);
+    text-decoration: none; padding: 0 0.5rem;
+  }
+  .nav-lang:hover { color: var(--nomade-gold); }
+
   .nav-cta {
     font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
-    padding: 0.55rem 1.4rem;
+    padding: 0.6rem 1.4rem;
     border: 1px solid var(--nomade-gold);
     color: var(--nomade-gold) !important;
-    border-radius: 0;
     transition: background 0.25s, color 0.25s !important;
+    font-weight: 500;
   }
   .nav-cta:hover { background: var(--nomade-gold) !important; color: var(--nomade-dark) !important; }
 
-  /* Mobile menu button */
+  /* Mobile menu */
   .mobile-menu-btn {
     display: none;
     background: none; border: none;
@@ -82,7 +89,7 @@
 
   /* ===== INNER HERO ===== */
   #inner-hero {
-    position: relative; height: 60vh; min-height: 400px;
+    position: relative; height: 50vh; min-height: 350px;
     display: flex; align-items: center;
     overflow: hidden;
   }
@@ -108,16 +115,11 @@
   }
   .hero-title em { font-style: italic; color: var(--nomade-gold-pale); font-weight: 300; }
 
-  /* ===== CONCEPT INTRO ===== */
-  #concept-details {
+  /* ===== SECTION CONCEPT ===== */
+  .section-concept {
     padding: 8rem 5vw;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  .grid-2col {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 6rem;
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 6rem;
     align-items: flex-start;
   }
   .section-eyebrow {
@@ -135,12 +137,13 @@
   .section-title em { font-style: italic; color: var(--nomade-clair); font-weight: 300; }
 
   .rich-text p {
-    font-size: 0.98rem; line-height: 1.9; color: var(--nomade-mid);
+    font-size: 0.95rem; line-height: 1.9; color: var(--nomade-mid);
     font-weight: 300; margin-bottom: 1.8rem;
   }
   .rich-text strong {
     color: var(--nomade-dark); font-weight: 500;
   }
+  .divider { width: 48px; height: 2px; background: var(--nomade-gold); margin: 2rem 0; }
 
   .concept-side-box {
     background: #f5eedf;
@@ -166,65 +169,58 @@
     content: '✓'; color: var(--nomade-terracotta); font-weight: bold;
   }
 
-  /* ===== VALUES SECTION ===== */
-  #concept-values {
-    background: var(--nomade-dark);
-    color: var(--nomade-creme);
-    padding: 9rem 5vw;
+  /* ===== SECTION: L'ÉQUIPE ===== */
+  #team-section {
+    background: var(--nomade-dark); color: var(--nomade-creme);
+    padding: 8rem 5vw;
   }
-  .values-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2.5rem;
-    max-width: 1300px;
-    margin: 4rem auto 0;
+  .team-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+    max-width: 1300px; margin: 4rem auto 0;
   }
-  .value-card {
+  .team-card {
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid rgba(197, 168, 128, 0.15);
-    padding: 3rem 2.2rem;
-    transition: transform 0.3s, background 0.3s, border-color 0.3s;
+    padding: 2.5rem 2rem;
+    text-align: center;
   }
-  .value-card:hover {
-    transform: translateY(-5px);
-    background: rgba(255, 255, 255, 0.04);
-    border-color: var(--nomade-gold);
+  .team-card:hover { border-color: var(--nomade-gold); }
+  .team-avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, #3d342c, #8a6d4d);
+    margin: 0 auto 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--nomade-gold);
   }
-  .value-icon {
-    font-size: 2.5rem; margin-bottom: 1.5rem; display: block;
+  .team-avatar span {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--nomade-gold-pale);
   }
-  .value-title {
+  .team-name {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem; font-weight: 400; color: var(--nomade-gold);
-    margin-bottom: 1rem;
+    font-size: 1.4rem; font-weight: 400; color: var(--nomade-gold); margin-bottom: 0.4rem;
   }
-  .value-desc {
-    font-size: 0.85rem; line-height: 1.8; color: var(--nomade-gold-pale);
-    font-weight: 300;
+  .team-role {
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--nomade-gold-pale); font-weight: 500; margin-bottom: 1rem;
+  }
+  .team-desc {
+    font-size: 0.82rem; line-height: 1.7; color: #a29587; font-weight: 300;
   }
 
-  /* ===== ARCHITECTURAL CORRELATION ===== */
-  #architecture-correlation {
-    padding: 9rem 5vw;
-    background: #ebdcc9;
+  /* ===== SECTION: FRANCHISE ===== */
+  #franchise-section {
+    padding: 8rem 5vw; background: #ebdcc9;
   }
-  .correlation-inner {
+  .franchise-inner {
     max-width: 1100px; margin: 0 auto;
     display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
     align-items: center;
   }
-  .correlation-content {
-  }
-  .correlation-images {
-    position: relative;
+  .franchise-visual {
     width: 100%; aspect-ratio: 1.1/1;
     background: linear-gradient(135deg, #1b1f24 0%, #3d342c 100%);
     box-shadow: 0 15px 40px rgba(0,0,0,0.1);
     display: flex; align-items: center; justify-content: center;
-  }
-  .correlation-vector-visual {
-    width: 75%; height: auto;
-    opacity: 0.6;
   }
 
   /* ===== FOOTER ===== */
@@ -285,10 +281,9 @@
 
   /* ===== RESPONSIVE ===== */
   @media (max-width: 1024px) {
-    .grid-2col { grid-template-columns: 1fr; gap: 4rem; }
+    .section-concept, .franchise-inner { grid-template-columns: 1fr; gap: 4rem; }
     .concept-side-box { position: static; }
-    .values-grid { grid-template-columns: 1fr 1fr; }
-    .correlation-inner { grid-template-columns: 1fr; gap: 4rem; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
     .footer-inner { grid-template-columns: 1fr 1fr; gap: 3rem; }
   }
   @media (max-width: 768px) {
@@ -306,9 +301,9 @@
     .mobile-menu-btn.active span:nth-child(2) { opacity: 0; }
     .mobile-menu-btn.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-    .values-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr; }
     .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
-    #concept-details, #concept-values, #architecture-correlation { padding: 5rem 5vw; }
+    .section-concept, #team-section, #franchise-section { padding: 5rem 5vw; }
   }
 </style>
 </head>
@@ -328,6 +323,10 @@
     <li><a href="prestations.html">Structures</a></li>
     <li><a href="reseau.html">Notre Réseau</a></li>
     <li><a href="contact.html" class="nav-cta">Demande de devis</a></li>
+    <li>
+      <a href="#" class="nav-lang">FR</a>|
+      <a href="#" class="nav-lang">EN</a>
+    </li>
   </ul>
 </nav>
 
@@ -341,98 +340,87 @@
 </section>
 
 <!-- ===== CONCEPT DETAILS ===== -->
-<section id="concept-details">
-  <div class="grid-2col">
+<section class="section-concept">
+  <div class="rich-text reveal">
+    <p class="section-eyebrow">Origine & Excellence</p>
+    <h2 class="section-title">Le manifeste de <em>l'architecture éphémère</em></h2>
+    <p>La Toile Nomade est née d'une intuition forte : les structures événementielles traditionnelles manquent d’âme, de perspective et d'ouverture. Nous avons voulu réinventer cet espace de liberté en créant des structures de réception d'exception, pensées comme de véritables architectures éphémères.</p>
 
-    <div class="rich-text reveal">
-      <p class="section-eyebrow">Origine & Excellence</p>
-      <h2 class="section-title">Le manifeste de <em>l'architecture éphémère</em></h2>
-      <p>La Toile Nomade est née d'une intuition forte : les structures événementielles traditionnelles manquent d’âme, de perspective et d'ouverture. Nous avons voulu réinventer cet espace de liberté en créant des structures de réception d'exception, pensées comme de véritables architectures éphémères.</p>
+    <p>Notre démarche artistique et technique repose sur <strong>la tension et la ligne</strong>. Inspirés des formes organiques que l'on observe dans la nature (courbes de dunes, voiles de navires, dômes naturels), nous concevons des espaces qui se fondent silencieusement dans le paysage, tout en y apportant une élégance sculpturale incomparable.</p>
 
-      <p>Notre démarche artistique et technique repose sur <strong>la tension et la ligne</strong>. Inspirés des formes organiques que l'on observe dans la nature (courbes de dunes, voiles de navires, dômes naturels), nous implantons des espaces qui se fondent silencieusement dans le paysage, tout en y apportant une élégance sculpturale incomparable.</p>
+    <p>Le secret de notre signature esthétique réside dans l'utilisation de matériaux d'une noblesse rare. Nos mâts de soutien ne sont pas de simples tubes métalliques : ce sont des <strong>troncs d'eucalyptus brut importés d'Afrique du Sud</strong>, choisis individuellement pour leur courbure naturelle, leur robustesse et leur texture chaleureuse. Cette authenticité végétale crée un contraste saisissant avec la technicité ultra-moderne de nos toiles tendues à mémoire de forme.</p>
 
-      <p>Le secret de notre signature esthétique réside dans l'utilisation de matériaux d'une noblesse rare. Nos mâts de soutien ne sont pas de simples tubes métalliques : ce sont des <strong>troncs d'eucalyptus brut importés d'Afrique du Sud</strong>, choisis individuellement pour leur courbure naturelle, leur robustesse et leur texture chaleureuse. Cette authenticité végétale crée un contraste saisissant avec la technicité ultra-moderne de nos toiles tendues à mémoire de forme.</p>
+    <p>Que ce soit au sommet d’une falaise face à l’océan, au cœur des jardins d’un château séculaire dans le Val de Loire ou au milieu des vertes collines du Pays Basque et du Béarn, nos toiles créent un abri de lumière. Elles filtrent les rayons du soleil en journée pour diffuser une clarté douce et chaleureuse, puis se transforment à la nuit tombée en un temple intime illuminé de guirlandes guinguettes et d'éclairages architecturaux indirects.</p>
+  </div>
 
-      <p>Que ce soit au sommet d’une falaise face à l’océan, au cœur des jardins d’un château séculaire dans le Val de Loire ou au milieu des vertes collines du Pays Basque et du Béarn, nos toiles créent un abri de lumière. Elles filtrent les rayons du soleil en journée pour diffuser une clarté douce et chaleureuse, puis se transforment à la nuit tombée en un temple intime illuminé de guirlandes guinguettes et d'éclairages architecturaux indirects.</p>
-    </div>
-
-    <div class="concept-side-box reveal">
-      <h3 class="side-box-title">L'Équilibre Idéal</h3>
-      <p class="side-box-text">Nous croyons que le grand professionnalisme n'exclut pas la sensibilité. Notre rôle est de vous offrir la rigueur d'un grand constructeur national et l'âme d'une structure profondément humaine.</p>
-      <ul class="bullet-list">
-        <li>Conformité stricte aux normes CTS</li>
-        <li>Toiles 100% imperméables (M2 anti-feu)</li>
-        <li>Ancrages adaptés à chaque type de sol</li>
-        <li>Conseil architectural personnalisé</li>
-      </ul>
-    </div>
-
+  <div class="concept-side-box reveal">
+    <h3 class="side-box-title">L'Équilibre Idéal</h3>
+    <p class="side-box-text">Nous croyons que le grand professionnalisme n'exclut pas la sensibilité. Notre rôle est de vous offrir la rigueur d'un grand constructeur national et l'âme d'une structure profondément humaine.</p>
+    <ul class="bullet-list">
+      <li>Conformité stricte aux normes CTS</li>
+      <li>Toiles 100% imperméables (M2 anti-feu)</li>
+      <li>Ancrages adaptés à chaque type de sol</li>
+      <li>Conseil architectural personnalisé</li>
+    </ul>
   </div>
 </section>
 
-<!-- ===== VALUES SECTION ===== -->
-<section id="concept-values">
+<!-- ===== L'ÉQUIPE ===== -->
+<section id="team-section">
   <div style="max-width:1300px; margin:0 auto; text-align:center;">
-    <p class="section-eyebrow" style="color:var(--nomade-gold)">Nos Fondations</p>
-    <h2 class="section-title" style="color:var(--nomade-creme)">Quatre principes pour <em>guider notre travail</em></h2>
+    <p class="section-eyebrow" style="color:var(--nomade-gold)">Notre Équipe</p>
+    <h2 class="section-title" style="color:var(--nomade-creme)">L'exigence au service de <em>vos émotions</em></h2>
   </div>
 
-  <div class="values-grid">
-
-    <!-- Architecturale -->
-    <div class="value-card reveal">
-      <span class="value-icon">🏗️</span>
-      <h3 class="value-title">Architecturale</h3>
-      <p class="value-desc">We concevons l'espace en trois dimensions, en accordant un soin extrême aux volumes, aux lignes de tension et à l'harmonie des proportions avec le décor environnant.</p>
+  <div class="team-grid">
+    <!-- Quentin -->
+    <div class="team-card reveal">
+      <div class="team-avatar"><span>Q</span></div>
+      <h3 class="team-name">Quentin</h3>
+      <p class="team-role">PDG — Pau / Sud-Ouest</p>
+      <p class="team-desc">Ancien charpentier formé chez les Compagnons du Devoir, puis diplômé architecte. Il assure la rigueur structurelle et l'excellence technique sur le terrain.</p>
     </div>
-
-    <!-- Humaine -->
-    <div class="value-card reveal">
-      <span class="value-icon">🤝</span>
-      <h3 class="value-title">Sensible & Humaine</h3>
-      <p class="value-desc">Chaque projet est unique. Nous privilégions le dialogue, l'écoute attentive et le sur-mesure pour que votre événement reflète fidèlement votre univers.</p>
+    <!-- Marie -->
+    <div class="team-card reveal">
+      <div class="team-avatar"><span>M</span></div>
+      <h3 class="team-name">Marie</h3>
+      <p class="team-role">DG — Pau / Sud-Ouest</p>
+      <p class="team-desc">Directrice artistique et designer. Elle veille à l'harmonie visuelle, au design des aménagements et à l'identité haut de gamme de la marque.</p>
     </div>
-
-    <!-- Technique -->
-    <div class="value-card reveal">
-      <span class="value-icon">🔧</span>
-      <h3 class="value-title">Maîtrise Technique</h3>
-      <p class="value-desc">La sécurité de vos invités est notre priorité absolue. Nos équipes sont formées aux réglementations CTS, et nos ancrages garantissent une tenue au vent jusqu'à 100 km/h.</p>
+    <!-- François -->
+    <div class="team-card reveal">
+      <div class="team-avatar"><span>F</span></div>
+      <h3 class="team-name">François</h3>
+      <p class="team-role">Co-gérant — Orléans / Centre</p>
+      <p class="team-desc">Responsable du développement et du suivi logistique sur la zone d'intervention Centre et Île-de-France depuis son arrivée en 2024.</p>
     </div>
-
-    <!-- Sobre -->
-    <div class="value-card reveal">
-      <span class="value-icon">🎯</span>
-      <h3 class="value-title">Sobriété Élégante</h3>
-      <p class="value-desc">Pas d'excès marketing ni d'artifices tapageurs. Notre luxe réside dans la pureté des lignes, la vérité des matériaux bruts et l'élégance de la discrétion.</p>
+    <!-- Emmanuel -->
+    <div class="team-card reveal">
+      <div class="team-avatar"><span>E</span></div>
+      <h3 class="team-name">Emmanuel</h3>
+      <p class="team-role">Co-gérant — Orléans / Centre</p>
+      <p class="team-desc">Directeur technique de l'agence Centre. Expert en coordination de chantier, d'implantation sécurisée et de conformité réglementaire.</p>
     </div>
-
   </div>
 </section>
 
-<!-- ===== ARCHITECTURAL CORRELATION ===== -->
-<section id="architecture-correlation">
-  <div class="correlation-inner">
-
-    <div class="correlation-images reveal">
-      <svg class="correlation-vector-visual" viewBox="0 0 120 100" fill="none" stroke="#c5a880" stroke-width="0.8">
-        <!-- Abstract architectural overlay -->
+<!-- ===== FRANCHISE ===== -->
+<section id="franchise-section">
+  <div class="franchise-inner">
+    <div class="franchise-visual reveal">
+      <svg viewBox="0 0 120 100" width="70%" height="70%" fill="none" stroke="#c5a880" stroke-width="0.8">
         <rect x="15" y="15" width="90" height="70" stroke-dasharray="1 1"/>
         <path d="M15 85 L60 35 L105 85 Z" stroke-width="1.2"/>
-        <line x1="60" y1="35" x2="60" y2="85"/>
-        <circle cx="60" cy="35" r="2" fill="#c5a880"/>
-        <!-- golden spiral/organic curve -->
-        <path d="M15 85 Q30 50 60 50 T105 85" stroke="var(--nomade-terracotta)" stroke-width="1"/>
+        <circle cx="60" cy="35" r="3" fill="#c5a880"/>
       </svg>
     </div>
-
-    <div class="correlation-content reveal">
-      <p class="section-eyebrow">La Corrélation</p>
-      <h2 class="section-title">Le dialogue entre <em>le dur et l'éphémère</em></h2>
-      <p class="section-body">Notre approche s'inspire directement de l'architecture contemporaine. Nous considérons la tente stretch non pas comme un abri de secours contre la pluie, mais comme un prolongement organique de l'architecture existante ou une sculpture autonome posée sur le paysage.</p>
-      <p class="section-body" style="margin-top:1rem">En jouant sur les hauteurs des mâts en eucalyptus, la force des tensions et les angles d'ancrage, nous modulons l'espace pour épouser le relief d'une colline, encadrer la vue sur un château ou prolonger la terrasse d'un domaine. C'est l'art de l'architecture éphémère : moduler l'espace de réception pour susciter la surprise et l'émotion, tout en conservant une fluidité et un confort irréprochables.</p>
+    <div class="reveal">
+      <p class="section-eyebrow">Rejoindre le Réseau</p>
+      <h2 class="section-title">Devenez franchisé <em>La Toile Nomade</em></h2>
+      <p class="section-body">Vous partagez notre passion pour l'excellence technique, la poésie des paysages et le design événementiel haut de gamme ? Notre réseau de franchises recrute des partenaires rigoureux pour implanter l'Élégance Nomade sur de nouveaux territoires prioritaires (notamment la façade Ouest et le Sud-Est).</p>
+      <p class="section-body" style="margin-top:1rem">Nous mettons à votre disposition notre savoir-faire unique, des manuels d'implantation rigoureux, un parc de structures d'exception homologuées CTS, ainsi qu'un accompagnement opérationnel et commercial de premier ordre pour assurer le succès de votre agence.</p>
+      <a href="contact.html#franchise" class="btn-primary" style="display:inline-block; margin-top:2rem;">Déposer une candidature</a>
     </div>
-
   </div>
 </section>
 
@@ -447,8 +435,8 @@
       <h4 class="footer-title">Notre univers</h4>
       <ul class="footer-links-list">
         <li><a href="concept.html">Notre Concept</a></li>
-        <li><a href="prestations.html">Nos Structures</a></li>
-        <li><a href="prestations.html#amenagement">Planchers & Éclairage</a></li>
+        <li><a href="prestations.html">Nos Solutions</a></li>
+        <li><a href="prestations.html#planchers">Planchers & Éclairage</a></li>
         <li><a href="reseau.html">Le Réseau National</a></li>
       </ul>
     </div>
@@ -456,8 +444,8 @@
       <h4 class="footer-title">Inspirations</h4>
       <ul class="footer-links-list">
         <li><a href="prestations.html#stretch">Mariages Sous Tente</a></li>
-        <li><a href="prestations.html#silhouette">Réceptions Privées</a></li>
-        <li><a href="prestations.html#bambou">Événements d'Entreprise</a></li>
+        <li><a href="reseau.html#journal">Le Journal Nomade</a></li>
+        <li><a href="reseau.html#franchise">Nous Rejoindre (Franchise)</a></li>
         <li><a href="contact.html">Demande de Devis</a></li>
       </ul>
     </div>
@@ -466,7 +454,7 @@
       <div class="footer-contact-info">
         <div class="footer-contact-item">
           <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span>Avenue des Pyrénées, 64000 Pau<br><span style="color:#6b6359">Interventions France entière</span></span>
+          <span>Avenue des Pyrénées, 64000 Pau<br><span style="color:#6b6359">Siège Sud-Ouest & Centre</span></span>
         </div>
         <div class="footer-contact-item">
           <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>

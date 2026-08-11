@@ -45,26 +45,33 @@
   }
   .nav-logo {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem; font-weight: 600; letter-spacing: 0.08em;
+    font-size: 1.8rem; font-weight: 600; letter-spacing: 0.1em;
     color: var(--nomade-creme); text-decoration: none;
     text-transform: uppercase;
   }
   .nav-logo span { color: var(--nomade-gold); font-weight: 300; }
-  .nav-links { display: flex; gap: 2.2rem; list-style: none; align-items: center; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
   .nav-links a {
-    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
     color: var(--nomade-gold-pale); text-decoration: none;
     transition: color 0.25s;
     font-weight: 400;
   }
   .nav-links a:hover, .nav-links .active { color: var(--nomade-gold); }
+
+  .nav-lang {
+    font-size: 0.72rem; letter-spacing: 0.15em; color: var(--nomade-gold-pale);
+    text-decoration: none; padding: 0 0.5rem;
+  }
+  .nav-lang:hover { color: var(--nomade-gold); }
+
   .nav-cta {
     font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
-    padding: 0.55rem 1.4rem;
+    padding: 0.6rem 1.4rem;
     border: 1px solid var(--nomade-gold);
     color: var(--nomade-gold) !important;
-    border-radius: 0;
     transition: background 0.25s, color 0.25s !important;
+    font-weight: 500;
   }
   .nav-cta:hover { background: var(--nomade-gold) !important; color: var(--nomade-dark) !important; }
 
@@ -289,6 +296,10 @@
     <li><a href="prestations.html">Structures</a></li>
     <li><a href="reseau.html">Notre Réseau</a></li>
     <li><a href="contact.html" class="nav-cta active">Demande de devis</a></li>
+    <li>
+      <a href="#" class="nav-lang">FR</a>|
+      <a href="#" class="nav-lang">EN</a>
+    </li>
   </ul>
 </nav>
 
@@ -319,8 +330,8 @@
             <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
           </div>
           <div>
-            <p class="contact-item-label">Siège Social</p>
-            <p class="contact-item-val">Avenue des Pyrénées, 64000 Pau<br><span style="color:var(--nomade-clair); font-size:0.85rem;">Grand Sud-Ouest & Centre · Interventions France entière</span></p>
+            <p class="contact-item-label">Siège Social & Agence Sud-Ouest</p>
+            <p class="contact-item-val">Avenue des Pyrénées, 64000 Pau<br><span style="color:var(--nomade-clair); font-size:0.85rem;">Grand Sud-Ouest · Landes · Pays Basque · Pyrénées</span></p>
           </div>
         </div>
         <!-- Item 2 -->
@@ -389,13 +400,11 @@
           <input type="number" placeholder="150">
         </div>
         <div class="form-group">
-          <label>Modèle de structure</label>
+          <label>Profil</label>
           <select>
-            <option value="" disabled selected>Sélectionnez un modèle...</option>
-            <option>Tente Stretch Nomade</option>
-            <option>Tente Silhouette Sailcloth</option>
-            <option>Structure Bambou</option>
-            <option>Plusieurs structures / Ne sait pas</option>
+            <option value="" disabled selected>Sélectionnez un profil...</option>
+            <option>Particulier</option>
+            <option>Professionnel / Collectivité</option>
           </select>
         </div>
       </div>
@@ -403,11 +412,15 @@
       <div class="form-group">
         <label>Aménagements souhaités</label>
         <div class="checkbox-group">
-          <label class="checkbox-item"><input type="checkbox"> Plancher en bois autoporté</label>
-          <label class="checkbox-item"><input type="checkbox"> Éclairage guinguette chic</label>
-          <label class="checkbox-item"><input type="checkbox"> Chauffage d'ambiance</label>
-          <label class="checkbox-item"><input type="checkbox"> Piste de danse & Scène</label>
+          <label class="checkbox-item"><input type="checkbox" id="check-stretch"> Tente Stretch Nomade</label>
+          <label class="checkbox-item"><input type="checkbox" id="check-tipis"> Tipis Nomades (en complément)</label>
+          <label class="checkbox-item"><input type="checkbox"> Plancher technique ATS de niveau</label>
+          <label class="checkbox-item"><input type="checkbox"> Éclairage guinguette blanc chaud</label>
         </div>
+      </div>
+
+      <div class="form-group" id="tipi-warning" style="display:none;">
+        <p style="font-size:0.75rem; color:var(--nomade-terracotta); background:#fdf8f2; padding:0.8rem; border-left:3px solid var(--nomade-terracotta);">* Note importante : Nos tipis d'accompagnement sont loués uniquement en complément d'une tente stretch.</p>
       </div>
 
       <div class="form-group">
@@ -433,8 +446,8 @@
       <h4 class="footer-title">Notre univers</h4>
       <ul class="footer-links-list">
         <li><a href="concept.html">Notre Concept</a></li>
-        <li><a href="prestations.html">Nos Structures</a></li>
-        <li><a href="prestations.html#amenagement">Planchers & Éclairage</a></li>
+        <li><a href="prestations.html">Nos Solutions</a></li>
+        <li><a href="prestations.html#planchers">Planchers & Éclairage</a></li>
         <li><a href="reseau.html">Le Réseau National</a></li>
       </ul>
     </div>
@@ -442,8 +455,8 @@
       <h4 class="footer-title">Inspirations</h4>
       <ul class="footer-links-list">
         <li><a href="prestations.html#stretch">Mariages Sous Tente</a></li>
-        <li><a href="prestations.html#silhouette">Réceptions Privées</a></li>
-        <li><a href="prestations.html#bambou">Événements d'Entreprise</a></li>
+        <li><a href="reseau.html#journal">Le Journal Nomade</a></li>
+        <li><a href="reseau.html#franchise">Nous Rejoindre (Franchise)</a></li>
         <li><a href="contact.html">Demande de Devis</a></li>
       </ul>
     </div>
@@ -452,7 +465,7 @@
       <div class="footer-contact-info">
         <div class="footer-contact-item">
           <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span>Avenue des Pyrénées, 64000 Pau<br><span style="color:#6b6359">Interventions France entière</span></span>
+          <span>Avenue des Pyrénées, 64000 Pau<br><span style="color:#6b6359">Siège Sud-Ouest & Centre</span></span>
         </div>
         <div class="footer-contact-item">
           <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
@@ -509,6 +522,21 @@
     });
   }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
   reveals.forEach(el => observer.observe(el));
+
+  // Tipi and Stretch selection logic
+  const checkStretch = document.getElementById('check-stretch');
+  const checkTipis = document.getElementById('check-tipis');
+  const tipiWarning = document.getElementById('tipi-warning');
+
+  function updateTipiLogic() {
+    if (checkTipis.checked && !checkStretch.checked) {
+      tipiWarning.style.display = 'block';
+    } else {
+      tipiWarning.style.display = 'none';
+    }
+  }
+  checkStretch.addEventListener('change', updateTipiLogic);
+  checkTipis.addEventListener('change', updateTipiLogic);
 
   // Premium contact form submit handler with immediate visual feedback
   const submitBtn = document.getElementById('submit-btn');
